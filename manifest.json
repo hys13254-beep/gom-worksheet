@@ -1,11 +1,11 @@
 {
-    "name": "학습지",
-    "short_name": "학습지",
+    "name": "곰곰학습지",
+    "short_name": "곰곰학습지",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#FFF8EC",
     "theme_color": "#FFB84D",
-    "description": "어린이용 학습지 앱 — 선긋기·세기·한글 24자 획순 따라쓰기",
+    "description": "곰곰학습지 — 어린이용 학습지 앱 · 선긋기·세기·한글 24자 획순 따라쓰기",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
