@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="아이 이름을 넣으면 A4 3장 이름 따라쓰기 시트가 바로 만들어지는 곰곰학습지 도구. 입력한 이름은 기기 안에서만 처리됩니다.">
+<meta name="description" content="아이 이름을 넣으면 A4 4장 이름 따라쓰기 시트가 바로 만들어지는 곰곰학습지 도구. 입력한 이름은 기기 안에서만 처리됩니다.">
 <title>이름 따라쓰기 생성기 · 곰곰학습지</title>
 <style>
 /* ── OFL 글꼴 (로컬 파일, 외부 전송 없음) ─────────────────────────── */
@@ -52,35 +52,9 @@ button{font-family:inherit}
   outline:none;letter-spacing:.5px;transition:border-color .15s, box-shadow .15s;
 }
 .name-input::placeholder{color:#C9B29E}
-.name-input:focus,.sub-custom:focus{border-color:#C98B5B;box-shadow:0 0 0 3px rgba(201,139,91,.18);background:#FFFDF9}
+.name-input:focus{border-color:#C98B5B;box-shadow:0 0 0 3px rgba(201,139,91,.18);background:#FFFDF9}
 .hint{font-size:11.5px;color:#9A8270;margin:6px 2px 0;font-weight:700;line-height:1.45;min-height:16px}
 .hint.warn{color:#BF5438}
-
-.seg-list{display:flex;flex-direction:column;gap:6px}
-.seg-opt{
-  display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:12px;
-  border:1.5px solid #EAD7C3;background:#FFFBF5;font-size:13px;font-weight:700;color:#6B4A32;cursor:pointer;
-  transition:border-color .12s, background .12s;
-}
-.seg-opt input{accent-color:#C98B5B;margin:0;width:15px;height:15px}
-.seg-opt.on{border-color:#C98B5B;background:#FDF0E2;box-shadow:0 0 0 2px rgba(201,139,91,.12)}
-.sub-custom{
-  width:100%;margin-top:6px;font-family:inherit;font-size:13px;font-weight:700;color:#5B3A22;
-  padding:9px 12px;border-radius:12px;border:1.5px solid #E3CBB4;background:#FFF9F1;outline:none;
-}
-.sub-custom::placeholder{color:#C2AC98;font-weight:600}
-
-.diff-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.diff-opt{
-  position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;
-  padding:9px 4px 8px;border-radius:12px;border:1.5px solid #EAD7C3;background:#FFFBF5;
-  cursor:pointer;text-align:center;transition:border-color .12s, background .12s;
-}
-.diff-opt input{position:absolute;opacity:0;pointer-events:none}
-.diff-opt b{font-size:12.5px;font-weight:800;color:#5B3A22;white-space:nowrap}
-.diff-opt span{font-size:10.5px;color:#9A8270;font-weight:700;white-space:nowrap}
-.diff-opt.on{border-color:#C98B5B;background:#FDF0E2;box-shadow:0 0 0 2px rgba(201,139,91,.12)}
-.diff-opt:focus-within{box-shadow:0 0 0 3px rgba(201,139,91,.25)}
 
 .theme-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .theme-opt{
@@ -238,19 +212,25 @@ html.gom-gate-on .gom-gate{display:flex;align-items:center;justify-content:cente
 .write-box{flex:1;min-height:0;position:relative;border-radius:4mm;border:.45mm solid var(--line);background:var(--card);overflow:hidden}
 .write-hint{position:absolute;right:3.2mm;bottom:2.4mm;font-size:8pt;font-weight:700;color:var(--muted);opacity:.8}
 
-/* ── 2쪽: 반복 연습장 ───────────────────────────────────────── */
-.p2-head{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:3mm;margin:1mm 0 1.6mm}
+/* ── 2·3쪽: 3단계 반복 연습장 (처음 써요·보통 연습·작게 연습) ── */
+.p2-head{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:3mm;margin:1mm 0 1.8mm}
 .p2-title{font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:22pt;line-height:1.2;margin:0;color:var(--ink);word-break:keep-all}
 .p2-title .nm{color:var(--accent-d)}
 .p2-sub{font-size:10pt;font-weight:700;color:var(--ink-soft);margin:1.4mm 0 0}
-.p2-badge{flex:none;font-family:'Jua','GomNoto',sans-serif;font-size:9.5pt;color:var(--accent-d);background:var(--soft);border:.25mm solid var(--line);padding:1.4mm 3.4mm;border-radius:99mm;white-space:nowrap}
-.p2-legend{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:0 0 2mm}
+.p2-legend{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:0 0 2.4mm}
 .lg{display:flex;align-items:center;justify-content:center;gap:1.5mm;font-size:8.5pt;font-weight:800;color:var(--ink-soft)}
 .lg b{display:inline-flex;width:4.6mm;height:4.6mm;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:8pt;line-height:1}
-.p2-rows{flex:1;min-height:0;display:flex;flex-direction:column;gap:2.5mm}
-.p2-row{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}
-.p2-cell{position:relative;border-radius:3.6mm;border:.45mm solid var(--line);background:var(--card);overflow:hidden}
-.p2-cell .glyph{padding:2.4mm}
+.lv{min-height:0;display:flex;flex-direction:column}
+.lv + .lv{margin-top:2.6mm}
+.lv-head{flex:none;display:flex;align-items:center;gap:2mm;margin:0 0 1.6mm}
+.lv-num{width:6.4mm;height:6.4mm;border-radius:50%;background:var(--accent);color:#fff;font-family:'Jua','GomNoto',sans-serif;font-size:11pt;display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:1}
+.lv-title{font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:15pt;line-height:1.1;margin:0;color:var(--ink);white-space:nowrap}
+.lv-title span{color:var(--accent-d);font-size:12.5pt}
+.lv-sub{font-size:9pt;font-weight:700;color:var(--ink-soft);margin:0 0 0 auto;text-align:right}
+.lv-rows{flex:1;min-height:0;display:flex;flex-direction:column;gap:2.2mm}
+.lv-row{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2.2mm}
+.p2-cell{position:relative;min-height:0;border-radius:3.6mm;border:.45mm solid var(--line);background:var(--card);overflow:hidden}
+.p2-cell .glyph{padding:2.6mm}
 .p2-cell.solid{background:var(--soft);border-color:var(--line-strong)}
 .p2-cell.blank{border-style:dashed;border-color:var(--line-strong)}
 
@@ -309,12 +289,11 @@ html.gom-gate-on .gom-gate{display:flex;align-items:center;justify-content:cente
   .panel{padding:14px 13px 13px;border-radius:18px}
   .brand h1{font-size:20px}
   .name-input{font-size:22px}
-  .diff-opt b{font-size:11.5px}
   .theme-opt{font-size:10.5px}
   .pv-head h2{font-size:18px}
 }
 
-/* ── 인쇄 (A4 세로 3장) ──────────────────────────────────────── */
+/* ── 인쇄 (A4 세로 4장) ──────────────────────────────────────── */
 @page{size:A4 portrait;margin:0}
 @media print{
   html,body{margin:0 !important;padding:0 !important;background:#fff !important;min-height:0 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -388,25 +367,6 @@ html.gom-gate-on .gom-gate{display:flex;align-items:center;justify-content:cente
     </div>
 
     <fieldset class="field">
-      <legend>부제 문구</legend>
-      <div class="seg-list" id="subList">
-        <label class="seg-opt on"><input type="radio" name="subMode" value="p1" checked><span>내 이름을 예쁘게 써 봐요</span></label>
-        <label class="seg-opt"><input type="radio" name="subMode" value="p2"><span>어린이집 가방에 쏙!</span></label>
-        <label class="seg-opt"><input type="radio" name="subMode" value="custom"><span>직접 입력</span></label>
-      </div>
-      <input id="customSub" class="sub-custom" type="text" placeholder="예: 오늘도 즐겁게 써 봐요" autocomplete="off" hidden aria-label="직접 입력할 부제 문구">
-    </fieldset>
-
-    <fieldset class="field">
-      <legend>난이도</legend>
-      <div class="diff-row" id="diffRow">
-        <label class="diff-opt on"><input type="radio" name="diff" value="easy" checked><b>처음 써요</b><span>큰 칸</span></label>
-        <label class="diff-opt"><input type="radio" name="diff" value="normal"><b>보통 연습</b><span>중간 칸</span></label>
-        <label class="diff-opt"><input type="radio" name="diff" value="small"><b>작게 연습</b><span>작은 칸</span></label>
-      </div>
-    </fieldset>
-
-    <fieldset class="field">
       <legend>테마 색상</legend>
       <div class="theme-row" id="themeRow">
         <button type="button" class="theme-opt on" data-theme="milk" style="--sw-bg:#FFF9F0;--sw-ac:#A0602F" aria-pressed="true"><i></i>밀크티 곰</button>
@@ -419,7 +379,7 @@ html.gom-gate-on .gom-gate{display:flex;align-items:center;justify-content:cente
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9V4.5h11V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 15h10v4.5H7z"/><circle cx="17.4" cy="12" r=".9" fill="currentColor" stroke="none"/></svg>
       A4 인쇄 / PDF 저장
     </button>
-    <p class="print-tip">인쇄 창에서 <b>대상: PDF로 저장</b>을 고르면 파일로 받아요. 용지는 A4 세로(3장), 배율은 <b>100%</b>로 두세요.</p>
+    <p class="print-tip">인쇄 창에서 <b>대상: PDF로 저장</b>을 고르면 파일로 받아요. 용지는 A4 세로(4장), 배율은 <b>100%</b>로 두세요.</p>
 
     <div class="privacy-badge" role="note">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.8v5.4c0 4.5-2.9 8.2-7 9.8-4.1-1.6-7-5.3-7-9.8V5.8L12 3z"/><path d="M8.6 12.1l2.3 2.4 4.5-4.8"/></svg>
@@ -434,15 +394,16 @@ html.gom-gate-on .gom-gate{display:flex;align-items:center;justify-content:cente
     <div class="pv-head no-print">
       <div>
         <h2>실시간 미리보기</h2>
-        <p>A4 세로 3장 · 이름을 바꾸면 바로 다시 만들어져요</p>
+        <p>A4 세로 4장 · 이름을 바꾸면 바로 다시 만들어져요</p>
       </div>
-      <span class="pv-chip" id="pvMeta">홍길동 · 처음 써요 · 밀크티 곰</span>
+      <span class="pv-chip" id="pvMeta">홍길동 · 밀크티 곰</span>
     </div>
 
     <div class="sheets" id="sheets" data-theme="milk">
       <div class="sheet-wrap"><section class="sheet" id="sheet1" aria-label="1쪽 큰 글자 인사와 따라쓰기"></section></div>
-      <div class="sheet-wrap"><section class="sheet" id="sheet2" aria-label="2쪽 반복 연습장"></section></div>
-      <div class="sheet-wrap"><section class="sheet" id="sheet3" aria-label="3쪽 응용 놀이와 완주 확인"></section></div>
+      <div class="sheet-wrap"><section class="sheet" id="sheet2" aria-label="2쪽 차근차근 연습장 — 처음 써요·큰 칸, 보통 연습·중간 칸"></section></div>
+      <div class="sheet-wrap"><section class="sheet" id="sheet3" aria-label="3쪽 작게 연습 — 작게 연습·작은 칸"></section></div>
+      <div class="sheet-wrap"><section class="sheet" id="sheet4" aria-label="4쪽 응용 놀이와 완주 확인"></section></div>
     </div>
     <p class="pv-note no-print">※ 화면 미리보기는 크기에 맞춰 줄여 보여요. 실제 인쇄는 A4 정사이즈(210×297mm)로 나옵니다.</p>
   </main>
@@ -467,21 +428,24 @@ var FILLER_HANGUL = ('가나다라마바사아자차카타파하' +
   '조주즈지초추츠치코쿠크키토투트티포푸프피호후흐히').split('');
 
 var THEMES = { milk:'밀크티 곰', sky:'하늘', mint:'민트' };
-var DIFF_LABEL = { easy:'처음 써요', normal:'보통 연습', small:'작게 연습' };
-var DIFF_BADGE = { easy:'처음 써요 · 큰 칸', normal:'보통 연습 · 중간 칸', small:'작게 연습 · 작은 칸' };
-var DIFF_SUB = {
-  easy:'큰 칸에 천천히, 점선을 따라 써 보세요.',
-  normal:'진한 점선을 따라 쓰고, 마지막 칸은 혼자 써 보세요.',
-  small:'작은 칸에 이름을 통째로 써 보세요.'
-};
-var SUB_PRESET = { p1:'내 이름을 예쁘게 써 봐요', p2:'어린이집 가방에 쏙!' };
+/* 2026-12-26 희영님 지시 — 부제는 '내 이름을 예쁘게 써 봐요'로 고정, 난이도 선택은 없애고
+   3가지 난이도(처음 써요·큰 칸 → 보통 연습·중간 칸 → 작게 연습·작은 칸)를 항상 이 순서대로 모두 출력한다. */
+var SUBTITLE = '내 이름을 예쁘게 써 봐요';
+var TOTAL_PAGES = 4;
+var LEVELS = [
+  { key:'easy', num:'1', title:'처음 써요', badge:'큰 칸', sub:'큰 칸에 천천히, 점선을 따라 써 보세요.', weight:1.5 },
+  { key:'normal', num:'2', title:'보통 연습', badge:'중간 칸', sub:'진한 점선을 따라 쓰고, 마지막 칸은 혼자 써 보세요.', weight:1.0 },
+  { key:'small', num:'3', title:'작게 연습', badge:'작은 칸', sub:'작은 칸에 이름을 통째로 써 보세요.', weight:1.0 }
+];
+var LEVEL_BY_KEY = {};
+LEVELS.forEach(function(l){ LEVEL_BY_KEY[l.key] = l; });
 var NAME_CHAR = /[가-힣A-Za-z]/;
 
-var state = { name:'홍길동', subMode:'p1', customSub:'', difficulty:'easy', theme:'milk' };
+var state = { name:'홍길동', theme:'milk' };
 
 var $ = function(id){ return document.getElementById(id); };
-var sheetsEl = $('sheets'), sheet1 = $('sheet1'), sheet2 = $('sheet2'), sheet3 = $('sheet3');
-var nameInput = $('nameInput'), nameHint = $('nameHint'), customSub = $('customSub');
+var sheetsEl = $('sheets'), sheet1 = $('sheet1'), sheet2 = $('sheet2'), sheet3 = $('sheet3'), sheet4 = $('sheet4');
+var nameInput = $('nameInput'), nameHint = $('nameHint');
 var pvMeta = $('pvMeta');
 
 function esc(s){
@@ -662,24 +626,21 @@ function sheetHead(pageNo){
   return '<header class="s-head">' +
     '<div class="s-brand">' + mascotSVG('idle', '') +
       '<b>곰곰학습지</b><em>· 이름 따라쓰기</em></div>' +
-    '<span class="s-pill">' + pageNo + ' / 3쪽</span>' +
+    '<span class="s-pill">' + pageNo + ' / ' + TOTAL_PAGES + '쪽</span>' +
   '</header>';
 }
 function sheetFoot(pageNo){
   var lock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   return '<footer class="s-foot">' +
     '<span class="lock">' + lock + '이 시트는 이 기기 안에서만 만들어졌어요</span>' +
-    '<span>' + pageNo + ' / 3</span>' +
+    '<span>' + pageNo + ' / ' + TOTAL_PAGES + '</span>' +
   '</footer>';
 }
 function objectParticle(last){
   if (isHangulSyllable(last)) return splitHangul(last).jong ? '을' : '를';
   return /[aeiouyAEIOUY]/.test(last) ? '를' : '을';
 }
-function currentSubtitle(){
-  if (state.subMode === 'custom') return state.customSub.trim();
-  return SUB_PRESET[state.subMode] || '';
-}
+function currentSubtitle(){ return SUBTITLE; }
 
 /* ── 1쪽: 큰 글자 인사 + 따라쓰기 ──────────────────────────────── */
 function buildSheet1(){
@@ -717,7 +678,7 @@ function buildSheet1(){
     sheetFoot(1);
 }
 
-/* ── 2쪽: 반복 연습장 ─────────────────────────────────────────── */
+/* ── 2·3쪽: 3단계 반복 연습장 (난이도 선택 없이 세 단계를 모두 싣는다) ── */
 function p2Plan(chars, name, diff){
   var n = chars.length, rows = [];
   if (diff === 'easy') {
@@ -728,7 +689,9 @@ function p2Plan(chars, name, diff){
       if (n <= 3) rows.push({ t:name, full:true });
     }
   } else if (diff === 'normal') {
-    var per = n <= 1 ? 4 : (n === 2 ? 3 : (n === 3 ? 2 : 1));
+    /* 세 난이도를 한 문서에 모두 실어 2쪽에 '처음 써요 + 보통 연습'을 같이 두므로,
+       보통 연습은 한 글자당 1행(1~2글자는 2행·1글자는 4행)으로 칸을 넉넉히 키운다. */
+    var per = n <= 1 ? 4 : (n === 2 ? 2 : 1);
     chars.forEach(function(c){ for (var i = 0; i < per; i++) rows.push({ t:c, full:false }); });
   } else {
     var cnt = n <= 3 ? 8 : (n === 4 ? 7 : 6);
@@ -736,36 +699,62 @@ function p2Plan(chars, name, diff){
   }
   return rows;
 }
-function buildSheet2(){
-  var name = state.name, chars = Array.from(name);
-  var plan = p2Plan(chars, name, state.difficulty);
+function legendHTML(){
+  return '<div class="p2-legend">' + ['진한 예시', '진한 점선', '흐린 점선', '혼자 쓰기'].map(function(t, i){
+    return '<div class="lg"><b>' + (i + 1) + '</b>' + t + '</div>';
+  }).join('') + '</div>';
+}
+function levelSection(key, chars, name){
+  var L = LEVEL_BY_KEY[key];
+  var plan = p2Plan(chars, name, key);
   var rows = plan.map(function(r){
-    return '<div class="p2-row">' +
+    return '<div class="lv-row">' +
       '<div class="p2-cell solid">' + guideHTML(r.t) + '<div class="glyph">' + glyphSVG(r.t, 'solid') + '</div></div>' +
       '<div class="p2-cell">' + guideHTML(r.t) + '<div class="glyph">' + glyphSVG(r.t, 'dash') + '</div></div>' +
       '<div class="p2-cell">' + guideHTML(r.t) + '<div class="glyph">' + glyphSVG(r.t, 'dashLight') + '</div></div>' +
       '<div class="p2-cell blank">' + guideHTML(r.t) + '</div>' +
     '</div>';
   }).join('');
-  var legend = ['진한 예시', '진한 점선', '흐린 점선', '혼자 쓰기'].map(function(t, i){
-    return '<div class="lg"><b>' + (i + 1) + '</b>' + t + '</div>';
-  }).join('');
+  return '<section class="lv" data-level="' + key + '" style="flex:' + (plan.length * L.weight) + ' 1 0">' +
+      '<div class="lv-head"><span class="lv-num">' + L.num + '</span>' +
+        '<h3 class="lv-title">' + L.title + ' <span>· ' + L.badge + '</span></h3>' +
+        '<p class="lv-sub">' + L.sub + '</p></div>' +
+      '<div class="lv-rows">' + rows + '</div>' +
+    '</section>';
+}
+function buildSheet2(){
+  var name = state.name, chars = Array.from(name);
   return sheetHead(2) +
     '<div class="s-body">' +
       '<div class="p2-head">' +
         '<div>' +
           '<h2 class="p2-title">' + '<span class="nm">' + esc(name) + '</span>, 한 번 더 써 봐요!</h2>' +
-          '<p class="p2-sub">' + DIFF_SUB[state.difficulty] + '</p>' +
+          '<p class="p2-sub">큰 칸부터 중간 칸까지, 차근차근 따라 써 보세요.</p>' +
         '</div>' +
-        '<span class="p2-badge">' + DIFF_BADGE[state.difficulty] + '</span>' +
       '</div>' +
-      '<div class="p2-legend">' + legend + '</div>' +
-      '<div class="p2-rows">' + rows + '</div>' +
+      legendHTML() +
+      levelSection('easy', chars, name) +
+      levelSection('normal', chars, name) +
     '</div>' +
     sheetFoot(2);
 }
+function buildSheet3(){
+  var name = state.name, chars = Array.from(name);
+  return sheetHead(3) +
+    '<div class="s-body">' +
+      '<div class="p2-head">' +
+        '<div>' +
+          '<h2 class="p2-title">' + '<span class="nm">' + esc(name) + '</span>, 작게도 써 봐요!</h2>' +
+          '<p class="p2-sub">이제 이름을 한 칸에 통째로, 작게 써 볼 차례예요.</p>' +
+        '</div>' +
+      '</div>' +
+      legendHTML() +
+      levelSection('small', chars, name) +
+    '</div>' +
+    sheetFoot(3);
+}
 
-/* ── 3쪽: 응용 놀이 & 완주 ────────────────────────────────────── */
+/* ── 4쪽: 응용 놀이 & 완주 ────────────────────────────────────── */
 function mulberry32(a){
   return function(){
     a |= 0; a = a + 0x6D2B79F5 | 0;
@@ -821,7 +810,7 @@ function stampHeart(){
     '<circle class="stamp-eye" cx="40" cy="46" r="3.2"/><circle class="stamp-eye" cx="60" cy="46" r="3.2"/>' +
     '<path class="stamp-face" d="M41 57 Q50 66 59 57"/></svg>';
 }
-function buildSheet3(){
+function buildSheet4(){
   var name = state.name, chars = Array.from(name);
   var uniq = chars.filter(function(c, i, a){ return a.indexOf(c) === i; });
   var puzzle = buildPuzzle(uniq);
@@ -836,7 +825,7 @@ function buildSheet3(){
   ].map(function(s, i){
     return '<div class="stamp">' + s.svg + '<div class="stamp-cap"><i>' + (i + 1) + '</i>' + s.cap + '</div></div>';
   }).join('');
-  return sheetHead(3) +
+  return sheetHead(4) +
     '<div class="s-body">' +
       '<div class="p3-head">' +
         '<h2 class="p3-title"><span class="nm">' + esc(name) + '</span>, 이름 완성!</h2>' +
@@ -870,7 +859,7 @@ function buildSheet3(){
         '</section>' +
       '</div>' +
     '</div>' +
-    sheetFoot(3);
+    sheetFoot(4);
 }
 
 /* ── 렌더링 & 배율 ─────────────────────────────────────────────── */
@@ -879,7 +868,8 @@ function render(){
   sheet1.innerHTML = buildSheet1();
   sheet2.innerHTML = buildSheet2();
   sheet3.innerHTML = buildSheet3();
-  pvMeta.textContent = state.name + ' · ' + DIFF_LABEL[state.difficulty] + ' · ' + THEMES[state.theme];
+  sheet4.innerHTML = buildSheet4();
+  pvMeta.textContent = state.name + ' · ' + THEMES[state.theme];
 }
 var PAGE_W_PX = 210 / 25.4 * 96;
 function fitSheets(){
@@ -913,33 +903,6 @@ nameInput.addEventListener('compositionend', function(){ composing = false; onNa
 nameInput.addEventListener('input', function(e){
   if (composing || e.isComposing) return;
   onName(nameInput.value, false);
-});
-
-document.querySelectorAll('input[name="subMode"]').forEach(function(r){
-  r.addEventListener('change', function(){
-    state.subMode = r.value;
-    document.querySelectorAll('.seg-opt').forEach(function(l){ l.classList.toggle('on', l.querySelector('input').checked); });
-    customSub.hidden = state.subMode !== 'custom';
-    if (state.subMode === 'custom' && !composing) customSub.focus();
-    render();
-  });
-});
-customSub.addEventListener('compositionstart', function(){ composing = true; });
-customSub.addEventListener('compositionend', function(){ composing = false; onCustomSub(); });
-customSub.addEventListener('input', function(e){ if (composing || e.isComposing) return; onCustomSub(); });
-function onCustomSub(){
-  var v = Array.from(customSub.value.trim()).slice(0, 28).join('');
-  if (customSub.value.trim().length > 28 && !composing) customSub.value = v;
-  if (v !== state.customSub) { state.customSub = v; render(); }
-}
-
-document.querySelectorAll('input[name="diff"]').forEach(function(r){
-  r.addEventListener('change', function(){
-    if (!r.checked) return;
-    state.difficulty = r.value;
-    document.querySelectorAll('.diff-opt').forEach(function(l){ l.classList.toggle('on', l.querySelector('input').checked); });
-    render();
-  });
 });
 
 document.querySelectorAll('.theme-opt').forEach(function(btn){
