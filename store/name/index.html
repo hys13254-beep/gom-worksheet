@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="아이 이름을 넣으면 A4 3장 이름 따라쓰기 시트가 바로 만들어지는 곰곰학습지 도구. 입력한 이름은 기기 안에서만 처리됩니다.">
+<title>이름 따라쓰기 생성기 · 곰곰학습지</title>
+<style>
+/* ── OFL 글꼴 (로컬 파일, 외부 전송 없음) ─────────────────────────── */
+@font-face{font-family:'Jua';src:url('fonts/Jua-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'GomNoto';src:url('fonts/NotoSansKR-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'GomNoto';src:url('fonts/NotoSansKR-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'GomNoto';src:url('fonts/NotoSansKR-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'GomNoto','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  background:
+    radial-gradient(1200px 600px at 110% -10%, #FDEFD9 0%, rgba(253,239,217,0) 60%),
+    radial-gradient(900px 500px at -10% 110%, #F3E9DA 0%, rgba(243,233,218,0) 60%),
+    #FBF3E6;
+  color:#4A3324;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit}
+[hidden]{display:none !important}
+
+/* ── 앱 레이아웃 ─────────────────────────────────────────────── */
+.app{
+  max-width:1320px;margin:0 auto;padding:20px;
+  display:grid;grid-template-columns:328px minmax(0,1fr);gap:20px;align-items:start;
+}
+.panel{
+  position:sticky;top:16px;
+  background:#FFFDF9;border:1px solid #EAD7C3;border-radius:22px;
+  padding:18px 18px 16px;box-shadow:0 8px 26px rgba(120,80,40,.08);
+  max-height:calc(100vh - 32px);overflow:auto;
+}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.brand-bear{flex:none;width:46px;height:48px;display:block}
+.brand-bear svg{width:100%;height:100%;display:block;overflow:visible}
+.brand h1{font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:22px;line-height:1.15;margin:0;color:#5B3A22;letter-spacing:-.2px}
+.brand p{margin:3px 0 0;font-size:11.5px;color:#9A8270;font-weight:700}
+
+.field{margin:0 0 13px;padding:0;border:0;min-width:0}
+.field>label,.field>legend{display:block;font-size:12.5px;font-weight:800;color:#7A5A43;margin:0 0 6px;padding:0}
+.name-input{
+  width:100%;font-family:'Jua','GomNoto',sans-serif;font-size:24px;line-height:1.2;padding:9px 14px 10px;
+  border-radius:14px;border:1.5px solid #E3CBB4;background:#FFF9F1;color:#5B3A22;
+  outline:none;letter-spacing:.5px;transition:border-color .15s, box-shadow .15s;
+}
+.name-input::placeholder{color:#C9B29E}
+.name-input:focus,.sub-custom:focus{border-color:#C98B5B;box-shadow:0 0 0 3px rgba(201,139,91,.18);background:#FFFDF9}
+.hint{font-size:11.5px;color:#9A8270;margin:6px 2px 0;font-weight:700;line-height:1.45;min-height:16px}
+.hint.warn{color:#BF5438}
+
+.seg-list{display:flex;flex-direction:column;gap:6px}
+.seg-opt{
+  display:flex;align-items:center;gap:8px;padding:8px 11px;border-radius:12px;
+  border:1.5px solid #EAD7C3;background:#FFFBF5;font-size:13px;font-weight:700;color:#6B4A32;cursor:pointer;
+  transition:border-color .12s, background .12s;
+}
+.seg-opt input{accent-color:#C98B5B;margin:0;width:15px;height:15px}
+.seg-opt.on{border-color:#C98B5B;background:#FDF0E2;box-shadow:0 0 0 2px rgba(201,139,91,.12)}
+.sub-custom{
+  width:100%;margin-top:6px;font-family:inherit;font-size:13px;font-weight:700;color:#5B3A22;
+  padding:9px 12px;border-radius:12px;border:1.5px solid #E3CBB4;background:#FFF9F1;outline:none;
+}
+.sub-custom::placeholder{color:#C2AC98;font-weight:600}
+
+.diff-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.diff-opt{
+  position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;
+  padding:9px 4px 8px;border-radius:12px;border:1.5px solid #EAD7C3;background:#FFFBF5;
+  cursor:pointer;text-align:center;transition:border-color .12s, background .12s;
+}
+.diff-opt input{position:absolute;opacity:0;pointer-events:none}
+.diff-opt b{font-size:12.5px;font-weight:800;color:#5B3A22;white-space:nowrap}
+.diff-opt span{font-size:10.5px;color:#9A8270;font-weight:700;white-space:nowrap}
+.diff-opt.on{border-color:#C98B5B;background:#FDF0E2;box-shadow:0 0 0 2px rgba(201,139,91,.12)}
+.diff-opt:focus-within{box-shadow:0 0 0 3px rgba(201,139,91,.25)}
+
+.theme-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.theme-opt{
+  display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px 7px;
+  border-radius:12px;border:1.5px solid #EAD7C3;background:#FFFBF5;cursor:pointer;
+  font-size:11.5px;font-weight:800;color:#6B4A32;transition:border-color .12s, background .12s;
+}
+.theme-opt i{width:28px;height:28px;border-radius:50%;display:block;
+  background:linear-gradient(135deg, var(--sw-bg) 0 50%, var(--sw-ac) 50% 100%);
+  border:2px solid #fff;box-shadow:0 0 0 1.5px #E3CBB4}
+.theme-opt.on{border-color:#C98B5B;background:#FDF0E2;box-shadow:0 0 0 2px rgba(201,139,91,.12)}
+.theme-opt.on i{box-shadow:0 0 0 1.5px #C98B5B}
+
+.print-btn{
+  width:100%;display:flex;align-items:center;justify-content:center;gap:9px;
+  padding:12px 14px;border:0;border-radius:15px;cursor:pointer;
+  background:linear-gradient(180deg,#D99A68 0%,#C58452 100%);color:#fff;
+  font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:19px;letter-spacing:.2px;
+  box-shadow:0 4px 0 #A86B3F, 0 10px 20px rgba(168,107,63,.25);
+  transition:transform .08s, box-shadow .08s;
+}
+.print-btn svg{width:21px;height:21px;flex:none}
+.print-btn:hover{filter:brightness(1.03)}
+.print-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #A86B3F, 0 4px 10px rgba(168,107,63,.2)}
+.print-btn:focus-visible{outline:3px solid rgba(201,139,91,.45);outline-offset:2px}
+.print-tip{font-size:11.5px;color:#9A8270;margin:8px 2px 12px;line-height:1.55;font-weight:700}
+.print-tip b{color:#7A5A43}
+
+.privacy-badge{display:flex;gap:9px;align-items:flex-start;padding:10px 11px;border-radius:14px;background:#EEF7F0;border:1px solid #CFE6D5;color:#2F6653}
+.privacy-badge svg{width:20px;height:20px;flex:none;margin-top:1px}
+.privacy-badge b{display:block;font-size:11.5px;line-height:1.45;font-weight:800;word-break:keep-all}
+.privacy-badge span{display:block;font-size:10.5px;color:#5C8775;margin-top:3px;font-weight:700;word-break:keep-all}
+
+/* ── 미리보기 영역 ─────────────────────────────────────────────── */
+.preview{min-width:0}
+.pv-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:2px 2px 12px;flex-wrap:wrap}
+.pv-head h2{font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:20px;margin:0;color:#5B3A22}
+.pv-head p{margin:3px 0 0;font-size:12px;color:#9A8270;font-weight:700;line-height:1.4}
+.pv-chip{font-size:11.5px;font-weight:800;color:#7A5A43;background:#FFFDF9;border:1px solid #EAD7C3;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.sheets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px;align-items:start}
+.sheet-wrap{position:relative;width:100%;aspect-ratio:210/297}
+.pv-note{margin:12px 2px 0;font-size:11.5px;color:#9A8270;font-weight:700;text-align:right}
+
+/* ── 곰곰학습지 돌아가기 링크 · 스토어 게이트 ──────────────────── */
+.gom-topbar{max-width:1320px;margin:0 auto;padding:14px 20px 0}
+.gom-back{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+  border:1.5px solid #EAD7C3;background:#FFFDF9;font-family:'GomNoto',sans-serif;
+  font-size:13px;font-weight:800;color:#7A5A43;text-decoration:none;line-height:1.2;
+  box-shadow:0 2px 8px rgba(120,80,40,.06);
+}
+.gom-back:hover{border-color:#C98B5B;color:#5B3A22}
+.gom-gate{display:none}
+html.gom-gate-on .app,html.gom-gate-on .gom-topbar{display:none !important}
+html.gom-gate-on .gom-gate{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px 16px}
+.gom-gate-card{
+  width:100%;max-width:430px;text-align:center;background:#FFFDF9;border:2px solid #FFCE6B;
+  border-radius:26px;padding:30px 22px 26px;box-shadow:0 10px 30px rgba(120,80,40,.12);
+}
+.gom-gate-icon{
+  width:66px;height:66px;margin:0 auto 12px;border-radius:50%;background:#FFF1D6;border:2px solid #FFD98A;
+  display:flex;align-items:center;justify-content:center;
+}
+.gom-gate-icon svg{width:32px;height:32px;display:block}
+.gom-gate-card h1{font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:25px;line-height:1.25;margin:0 0 8px;color:#5B3A22;word-break:keep-all}
+.gom-gate-card p{margin:0 0 18px;font-size:14px;font-weight:700;color:#8A6B52;line-height:1.55;word-break:keep-all}
+.gom-gate-back{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:13px 16px;
+  border-radius:16px;background:#FFB84D;color:#3D2E1E;font-family:'Jua','GomNoto',sans-serif;
+  font-size:18px;text-decoration:none;box-shadow:0 3px 0 #E8930C;
+}
+.gom-gate-back:hover{filter:brightness(1.03)}
+
+/* ── 테마 색상 (시트 내부 전용) ───────────────────────────────── */
+.sheets[data-theme="milk"]{
+  --bg:#FFF9F0;--card:#FFFDF8;--soft:#F9EAD8;--soft2:#F3DEC7;
+  --ink:#6B4A32;--ink-soft:#8A6A52;--accent:#C98B5B;--accent-d:#A0602F;
+  --line:#E8CFB8;--line-strong:#D6B28F;--trace:#B07E56;--trace-light:#CFB196;
+  --guide:#EDDBC9;--muted:#9A8270;
+}
+.sheets[data-theme="sky"]{
+  --bg:#F4FAFF;--card:#FCFEFF;--soft:#E1F1FC;--soft2:#CDE7F8;
+  --ink:#2D5F87;--ink-soft:#4F7D9F;--accent:#4FA3D8;--accent-d:#1F719F;
+  --line:#C6E0F2;--line-strong:#A3CBE6;--trace:#558FB8;--trace-light:#A6C8DE;
+  --guide:#D8EAF6;--muted:#7C99AE;
+}
+.sheets[data-theme="mint"]{
+  --bg:#F3FBF5;--card:#FBFFFC;--soft:#DDF2E7;--soft2:#C8E8D8;
+  --ink:#2F6653;--ink-soft:#4E8570;--accent:#58B094;--accent-d:#2A7960;
+  --line:#C2E2D1;--line-strong:#9CCDB4;--trace:#5B9E86;--trace-light:#9FC9B6;
+  --guide:#D7EADF;--muted:#7DA091;
+}
+
+/* ── A4 시트 공통 ─────────────────────────────────────────────── */
+.sheet{
+  position:absolute;top:0;left:0;width:210mm;height:297mm;
+  transform-origin:top left;transform:scale(var(--s,1));
+  background:var(--bg);color:var(--ink);
+  border-radius:10px;box-shadow:0 8px 26px rgba(90,60,30,.14);
+  overflow:hidden;display:flex;flex-direction:column;
+  padding:10mm 11mm 6.5mm;
+  font-family:'GomNoto',sans-serif;
+}
+.s-head{flex:none;height:10mm;display:flex;align-items:center;justify-content:space-between}
+.s-brand{display:flex;align-items:center;gap:2mm}
+.s-brand svg{width:8.4mm;height:8.8mm;display:block;overflow:visible}
+.s-brand b{font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:13pt;color:var(--ink);line-height:1}
+.s-brand em{font-style:normal;font-size:8.5pt;font-weight:700;color:var(--muted)}
+.s-pill{font-size:8pt;font-weight:800;color:var(--accent-d);background:var(--soft);border:.25mm solid var(--line);border-radius:99mm;padding:1.2mm 3.4mm}
+.s-body{flex:1;min-height:0;display:flex;flex-direction:column}
+.s-foot{flex:none;height:5mm;display:flex;align-items:flex-end;justify-content:space-between;font-size:7.5pt;color:var(--muted);font-weight:700}
+.s-foot .lock{display:inline-flex;align-items:center;gap:1.2mm}
+.s-foot .lock svg{width:2.8mm;height:2.8mm;display:block}
+
+/* 따라쓰기 글자 (SVG) */
+.glyph{position:absolute;inset:0;display:block}
+.glyph svg{width:100%;height:100%;display:block;overflow:visible}
+.gl-solid{fill:var(--accent-d);stroke:none}
+.gl-trace{fill:var(--trace);fill-opacity:.10;stroke:var(--trace);stroke-dasharray:3.6 3.6;stroke-linejoin:round;stroke-linecap:round}
+.gl-dash{fill:var(--trace);fill-opacity:.10;stroke:var(--trace);stroke-dasharray:3.8 3.8;stroke-linejoin:round;stroke-linecap:round}
+.gl-dash-light{fill:none;stroke:var(--trace-light);stroke-dasharray:3.6 4;stroke-linejoin:round;stroke-linecap:round}
+.gl-grid{fill:var(--ink);stroke:none}
+.gl-soft{fill:var(--trace);fill-opacity:.34;stroke:none}
+.gl-soft-light{fill:var(--trace);fill-opacity:.17;stroke:none}
+
+/* 십자 안내선 */
+.gl{position:absolute;pointer-events:none;display:block}
+.gl-h{left:0;right:0;top:50%;border-top:.28mm dashed var(--guide)}
+.gl-v{top:0;bottom:0;border-left:.28mm dashed var(--guide)}
+
+/* ── 1쪽: 큰 글자 인사 + 따라쓰기 ───────────────────────────── */
+.p1-hero{flex:none;display:flex;align-items:center;justify-content:space-between;gap:3mm;margin:1.5mm 0 2.5mm;min-height:27mm}
+.p1-title{font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:36pt;line-height:1.16;margin:0;color:var(--ink);word-break:keep-all}
+.p1-title .nm{color:var(--accent-d)}
+.p1-title.len-4{font-size:30pt}
+.p1-title.len-5{font-size:25pt}
+.p1-sub{font-size:13pt;font-weight:700;color:var(--ink-soft);margin:2mm 0 0;line-height:1.35}
+.p1-mascot{flex:none;display:flex;align-items:center;gap:2mm}
+.mascot-svg{width:19mm;height:20mm;display:block;overflow:visible;flex:none}
+.bubble{position:relative;background:var(--card);border:.35mm solid var(--line);border-radius:4mm;padding:2mm 3mm;font-family:'Jua','GomNoto',sans-serif;font-size:10.5pt;color:var(--ink);white-space:nowrap;line-height:1.25}
+.bubble::after{content:'';position:absolute;right:-1.6mm;top:50%;width:2.8mm;height:2.8mm;background:var(--card);border-right:.35mm solid var(--line);border-top:.35mm solid var(--line);transform:translateY(-50%) rotate(45deg)}
+
+.p1-rows{flex:1;min-height:0;display:flex;flex-direction:column;gap:3mm}
+.trace-row{flex:1;min-height:0;display:grid;grid-template-columns:86mm minmax(0,1fr);gap:4mm}
+.cell{position:relative;background:var(--card);border:.5mm solid var(--line);border-radius:5mm;overflow:hidden}
+.cell .glyph{padding:5.5mm}
+.cell-tag{position:absolute;left:3mm;top:3mm;background:var(--soft);color:var(--accent-d);font-family:'Jua','GomNoto',sans-serif;font-size:8pt;padding:1mm 2.6mm 1.1mm;border-radius:99mm;line-height:1.1;z-index:2}
+.side{display:flex;flex-direction:column;justify-content:center;gap:2.6mm;min-height:0}
+.decomp{display:flex;align-items:center;flex-wrap:wrap;gap:1.4mm;font-family:'Jua','GomNoto',sans-serif;font-size:16pt;color:var(--ink);line-height:1.1}
+.decomp .ch{font-size:19pt;color:var(--accent-d)}
+.decomp .eq{font-size:13pt;color:var(--muted);margin:0 .4mm}
+.jamo{min-width:8.2mm;text-align:center;padding:1mm 2.2mm 1.2mm;border-radius:2.6mm;background:var(--soft);border:.3mm solid var(--line);font-family:'GomNoto';font-weight:800;font-size:13.5pt;line-height:1.2;color:var(--ink)}
+.plus{font-size:12pt;color:var(--muted)}
+.decomp-note{font-family:'GomNoto';font-size:8pt;font-weight:700;color:var(--muted);margin-left:1mm}
+.write-box{flex:1;min-height:0;position:relative;border-radius:4mm;border:.45mm solid var(--line);background:var(--card);overflow:hidden}
+.write-hint{position:absolute;right:3.2mm;bottom:2.4mm;font-size:8pt;font-weight:700;color:var(--muted);opacity:.8}
+
+/* ── 2쪽: 반복 연습장 ───────────────────────────────────────── */
+.p2-head{flex:none;display:flex;align-items:flex-end;justify-content:space-between;gap:3mm;margin:1mm 0 1.6mm}
+.p2-title{font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:22pt;line-height:1.2;margin:0;color:var(--ink);word-break:keep-all}
+.p2-title .nm{color:var(--accent-d)}
+.p2-sub{font-size:10pt;font-weight:700;color:var(--ink-soft);margin:1.4mm 0 0}
+.p2-badge{flex:none;font-family:'Jua','GomNoto',sans-serif;font-size:9.5pt;color:var(--accent-d);background:var(--soft);border:.25mm solid var(--line);padding:1.4mm 3.4mm;border-radius:99mm;white-space:nowrap}
+.p2-legend{flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm;margin:0 0 2mm}
+.lg{display:flex;align-items:center;justify-content:center;gap:1.5mm;font-size:8.5pt;font-weight:800;color:var(--ink-soft)}
+.lg b{display:inline-flex;width:4.6mm;height:4.6mm;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:8pt;line-height:1}
+.p2-rows{flex:1;min-height:0;display:flex;flex-direction:column;gap:2.5mm}
+.p2-row{flex:1;min-height:0;display:grid;grid-template-columns:repeat(4,1fr);gap:2.5mm}
+.p2-cell{position:relative;border-radius:3.6mm;border:.45mm solid var(--line);background:var(--card);overflow:hidden}
+.p2-cell .glyph{padding:2.4mm}
+.p2-cell.solid{background:var(--soft);border-color:var(--line-strong)}
+.p2-cell.blank{border-style:dashed;border-color:var(--line-strong)}
+
+/* ── 3쪽: 응용 놀이 & 완주 ──────────────────────────────────── */
+.p3-head{flex:none;margin:1mm 0 2mm}
+.p3-title{font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:22pt;line-height:1.2;margin:0;color:var(--ink);word-break:keep-all}
+.p3-title .nm{color:var(--accent-d)}
+.p3-sub{font-size:10pt;font-weight:700;color:var(--ink-soft);margin:1.4mm 0 0}
+.p3-body{flex:1;min-height:0;display:flex;flex-direction:column;gap:3mm}
+.p3-sec{flex:none}
+.sec-head{display:flex;align-items:center;gap:2.2mm;margin:0 0 1.8mm;flex-wrap:wrap}
+.sec-num{width:6.4mm;height:6.4mm;border-radius:50%;background:var(--accent);color:#fff;font-family:'Jua','GomNoto',sans-serif;font-size:11pt;display:inline-flex;align-items:center;justify-content:center;flex:none;line-height:1}
+.sec-title{font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:14pt;color:var(--ink);margin:0}
+.sec-desc{font-size:9.5pt;font-weight:700;color:var(--ink-soft);margin-left:auto}
+.sec-desc b{color:var(--accent-d);font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:11pt}
+.sec-desc .cnt{display:inline-block;margin-left:1.6mm;background:var(--soft);border:.25mm solid var(--line);color:var(--accent-d);font-family:'GomNoto';font-weight:800;font-size:8.5pt;border-radius:99mm;padding:.8mm 2.6mm;vertical-align:.3mm}
+
+.puzzle{display:grid;grid-template-columns:repeat(6,1fr);gap:2mm}
+.pz{position:relative;height:26.5mm;border-radius:3.4mm;background:var(--card);border:.4mm solid var(--line);overflow:hidden}
+.pz .glyph{padding:2.4mm}
+
+.stamps{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.stamp{display:flex;flex-direction:column;align-items:center;gap:1mm}
+.stamp-svg{width:49mm;height:49mm;display:block;overflow:visible}
+.stamp-shape{fill:var(--card);stroke:var(--trace);stroke-width:2.3;stroke-dasharray:5.2 4.2;stroke-linejoin:round;stroke-linecap:round}
+.stamp-face{fill:none;stroke:var(--trace);stroke-width:2.2;stroke-linecap:round}
+.stamp-eye{fill:var(--trace)}
+.stamp-cap{font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:11pt;color:var(--ink);display:flex;align-items:center;gap:1.5mm;line-height:1.1}
+.stamp-cap i{font-style:normal;width:4.8mm;height:4.8mm;border-radius:50%;background:var(--accent);color:#fff;font-family:'Jua','GomNoto',sans-serif;font-size:8.5pt;display:inline-flex;align-items:center;justify-content:center;flex:none}
+
+.finish{display:flex;align-items:center;gap:5mm;background:var(--soft);border:.5mm solid var(--line-strong);border-radius:6mm;padding:4.6mm 6mm;margin-top:auto}
+.seal{flex:none;width:26mm;height:26mm;border-radius:50%;border:.65mm dashed var(--accent);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Jua','GomNoto',sans-serif;font-size:11pt;color:var(--accent-d);line-height:1.25;transform:rotate(-8deg);background:var(--card);text-align:center}
+.finish-main{flex:1;min-width:0}
+.finish-main h3{font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:21pt;margin:0 0 1.6mm;color:var(--ink);line-height:1.15}
+.date-line{font-size:11pt;font-weight:700;color:var(--ink-soft);margin-bottom:2.2mm}
+.ul{display:inline-block;border-bottom:.35mm solid var(--accent);width:10mm;height:3.6mm;vertical-align:-.5mm}
+.checks{display:flex;flex-direction:column;gap:1.2mm;font-size:9.5pt;font-weight:700;color:var(--ink)}
+.chk{display:flex;align-items:center;gap:1.8mm}
+.cbox{width:4.2mm;height:4.2mm;border:.45mm solid var(--accent-d);border-radius:1mm;background:var(--card);flex:none;display:inline-block}
+.sign{margin-top:2.2mm;font-size:9.5pt;font-weight:700;color:var(--ink-soft)}
+.sign .line{display:inline-block;border-bottom:.35mm solid var(--line-strong);width:38mm;height:3.6mm;vertical-align:-.5mm}
+.finish-mascot{flex:none;display:flex;flex-direction:column;align-items:center;gap:1mm}
+.finish-mascot .mascot-svg{width:17mm;height:18mm}
+.finish-mascot .mini-bubble{font-family:'Jua','GomNoto',sans-serif;font-size:8.5pt;color:var(--accent-d);white-space:nowrap}
+
+/* ── 반응형 ─────────────────────────────────────────────────── */
+@media (max-width:1060px){
+  .app{grid-template-columns:minmax(0,1fr);max-width:760px;padding:14px;gap:14px}
+  .panel{position:static;max-height:none;overflow:visible}
+  .sheets{grid-template-columns:minmax(0,1fr)}
+  .pv-note{text-align:left}
+  .gom-topbar{padding:12px 14px 0}
+}
+@media (max-width:420px){
+  .app{padding:10px;gap:10px}
+  .panel{padding:14px 13px 13px;border-radius:18px}
+  .brand h1{font-size:20px}
+  .name-input{font-size:22px}
+  .diff-opt b{font-size:11.5px}
+  .theme-opt{font-size:10.5px}
+  .pv-head h2{font-size:18px}
+}
+
+/* ── 인쇄 (A4 세로 3장) ──────────────────────────────────────── */
+@page{size:A4 portrait;margin:0}
+@media print{
+  html,body{margin:0 !important;padding:0 !important;background:#fff !important;min-height:0 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .panel,.pv-head,.pv-note,.no-print{display:none !important}
+  .app{display:block !important;max-width:none !important;margin:0 !important;padding:0 !important;gap:0 !important}
+  .preview{margin:0 !important;padding:0 !important;max-width:none !important}
+  .sheets{display:block !important;margin:0 !important;padding:0 !important;gap:0 !important}
+  .sheet-wrap{width:210mm !important;height:297mm !important;aspect-ratio:auto !important;margin:0 !important;padding:0 !important;
+    break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid;overflow:hidden}
+  .sheet-wrap:last-child{break-after:auto;page-break-after:auto}
+  .sheet{position:static !important;transform:none !important;width:210mm !important;height:297mm !important;
+    border-radius:0 !important;box-shadow:none !important;margin:0 !important}
+  *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+}
+</style>
+<script>
+/* ── 곰곰학습지 스토어 게이트 — /store/name/ 에서만 동작한다 ──────────
+   Flutter /store/ 와 같은 오리진의 localStorage(`worksheet_app:local_store_v1`) 안
+   settings.license_hash 가 유효한 해제 해시일 때만 생성기를 연다.
+   해제 해시 = lib/core/pack_access.dart 의 kLicenseCodeHashes ∪ kFriendCodeHashes
+   (17357F30 · 607D1841 · 7CBAAA05 — 코드를 바꾸면 여기도 같이 고친다).
+   지인용 루트(/gom-worksheet/name/)는 잠금 없이 바로 열린다. */
+(function(){
+  var GOM_UNLOCK_HASHES = ['17357F30', '607D1841', '7CBAAA05'];
+  var GOM_STORE_KEY = 'worksheet_app:local_store_v1';
+  var path = location.pathname || '';
+  if (!/\/store\/name(\/|$)/.test(path)) return;
+  var unlocked = false;
+  try {
+    var raw = localStorage.getItem(GOM_STORE_KEY);
+    if (raw) {
+      var snap = JSON.parse(raw);
+      var h = snap && snap.settings && snap.settings.license_hash;
+      if (typeof h === 'string' && GOM_UNLOCK_HASHES.indexOf(h.toUpperCase()) >= 0) unlocked = true;
+    }
+  } catch (e) { unlocked = false; }
+  if (!unlocked) document.documentElement.classList.add('gom-gate-on');
+})();
+</script>
+</head>
+<body>
+<div class="gom-topbar no-print">
+  <a class="gom-back" href="../">← 곰곰학습지로 돌아가기</a>
+</div>
+
+<div class="gom-gate no-print" id="gomGate" role="dialog" aria-labelledby="gomGateTitle">
+  <div class="gom-gate-card">
+    <div class="gom-gate-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    </div>
+    <h1 id="gomGateTitle">구매자 특전이에요!</h1>
+    <p>곰곰학습지 스토어에서 구매 코드를 입력하면 바로 열려요.</p>
+    <a class="gom-gate-back" href="../">돌아가기</a>
+  </div>
+</div>
+
+<div class="app">
+  <aside class="panel no-print" aria-label="따라쓰기 설정">
+    <div class="brand">
+      <span class="brand-bear" id="brandBear" aria-hidden="true"></span>
+      <div>
+        <h1>이름 따라쓰기 생성기</h1>
+        <p>곰곰학습지 · 우리 아이 첫 이름 쓰기</p>
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="nameInput">아이 이름</label>
+      <input id="nameInput" class="name-input" type="text" value="홍길동" placeholder="예: 홍길동" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="nameHint">
+      <p class="hint" id="nameHint" aria-live="polite">3글자 · 이름을 바꾸면 미리보기가 바로 바뀌어요</p>
+    </div>
+
+    <fieldset class="field">
+      <legend>부제 문구</legend>
+      <div class="seg-list" id="subList">
+        <label class="seg-opt on"><input type="radio" name="subMode" value="p1" checked><span>내 이름을 예쁘게 써 봐요</span></label>
+        <label class="seg-opt"><input type="radio" name="subMode" value="p2"><span>어린이집 가방에 쏙!</span></label>
+        <label class="seg-opt"><input type="radio" name="subMode" value="custom"><span>직접 입력</span></label>
+      </div>
+      <input id="customSub" class="sub-custom" type="text" placeholder="예: 오늘도 즐겁게 써 봐요" autocomplete="off" hidden aria-label="직접 입력할 부제 문구">
+    </fieldset>
+
+    <fieldset class="field">
+      <legend>난이도</legend>
+      <div class="diff-row" id="diffRow">
+        <label class="diff-opt on"><input type="radio" name="diff" value="easy" checked><b>처음 써요</b><span>큰 칸</span></label>
+        <label class="diff-opt"><input type="radio" name="diff" value="normal"><b>보통 연습</b><span>중간 칸</span></label>
+        <label class="diff-opt"><input type="radio" name="diff" value="small"><b>작게 연습</b><span>작은 칸</span></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend>테마 색상</legend>
+      <div class="theme-row" id="themeRow">
+        <button type="button" class="theme-opt on" data-theme="milk" style="--sw-bg:#FFF9F0;--sw-ac:#A0602F" aria-pressed="true"><i></i>밀크티 곰</button>
+        <button type="button" class="theme-opt" data-theme="sky" style="--sw-bg:#DCEFFB;--sw-ac:#2F86BC" aria-pressed="false"><i></i>하늘</button>
+        <button type="button" class="theme-opt" data-theme="mint" style="--sw-bg:#DDF2E7;--sw-ac:#379A7E" aria-pressed="false"><i></i>민트</button>
+      </div>
+    </fieldset>
+
+    <button type="button" id="printBtn" class="print-btn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 9V4.5h11V9"/><rect x="3.5" y="9" width="17" height="8" rx="2"/><path d="M7 15h10v4.5H7z"/><circle cx="17.4" cy="12" r=".9" fill="currentColor" stroke="none"/></svg>
+      A4 인쇄 / PDF 저장
+    </button>
+    <p class="print-tip">인쇄 창에서 <b>대상: PDF로 저장</b>을 고르면 파일로 받아요. 용지는 A4 세로(3장), 배율은 <b>100%</b>로 두세요.</p>
+
+    <div class="privacy-badge" role="note">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 2.8v5.4c0 4.5-2.9 8.2-7 9.8-4.1-1.6-7-5.3-7-9.8V5.8L12 3z"/><path d="M8.6 12.1l2.3 2.4 4.5-4.8"/></svg>
+      <div>
+        <b>입력한 이름은 기기 안에서만 처리되며 저장·전송되지 않아요</b>
+        <span>서버 전송 0건 · 외부 추적 없음 · 인터넷 없이도 동작</span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="preview">
+    <div class="pv-head no-print">
+      <div>
+        <h2>실시간 미리보기</h2>
+        <p>A4 세로 3장 · 이름을 바꾸면 바로 다시 만들어져요</p>
+      </div>
+      <span class="pv-chip" id="pvMeta">홍길동 · 처음 써요 · 밀크티 곰</span>
+    </div>
+
+    <div class="sheets" id="sheets" data-theme="milk">
+      <div class="sheet-wrap"><section class="sheet" id="sheet1" aria-label="1쪽 큰 글자 인사와 따라쓰기"></section></div>
+      <div class="sheet-wrap"><section class="sheet" id="sheet2" aria-label="2쪽 반복 연습장"></section></div>
+      <div class="sheet-wrap"><section class="sheet" id="sheet3" aria-label="3쪽 응용 놀이와 완주 확인"></section></div>
+    </div>
+    <p class="pv-note no-print">※ 화면 미리보기는 크기에 맞춰 줄여 보여요. 실제 인쇄는 A4 정사이즈(210×297mm)로 나옵니다.</p>
+  </main>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ── 한글 자모 분해 테이블 ─────────────────────────────────────── */
+var CHO  = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+var JUNG = ['ㅏ','ㅐ','ㅑ','ㅒ','ㅓ','ㅔ','ㅕ','ㅖ','ㅗ','ㅘ','ㅙ','ㅚ','ㅛ','ㅜ','ㅝ','ㅞ','ㅟ','ㅠ','ㅡ','ㅢ','ㅣ'];
+var JONG = ['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+
+/* Jua 글꼴에 실제로 들어 있는 한글 음절(2,367자). 없는 음절은 Noto Sans KR ExtraBold로 그린다. */
+var JUA_SYLLABLES = '가각간갇갈갉갊감갑값갓갔강갖갗같갚갛개객갠갤갬갭갯갰갱갸갹갼걀걋걍걔걘걜거걱건걷걸걺검겁것겄겅겆겉겊겋게겐겔겜겝겟겠겡겨격겪견겯결겸겹겻겼경곁계곈곌곕곗고곡곤곧골곪곬곯곰곱곳공곶과곽관괄괆괌괍괏광괘괜괞괠괩괬괭괴괵괸괼굄굅굇굉교굔굘굡굣굥구국군굳굴굵굶굻굼굽굿궁궂궈궉권궐궜궝궤궷귀귁귄귈귐귑귓규균귤그극근귿글긁금급긋긍긔기긱긴긷길긺김깁깃깅깆깊까깍깎깐깔깖깜깝깟깠깡깥깨깩깬깰깸깹깻깼깽꺄꺅꺆꺌꺼꺽꺾껀껄껌껍껏껐껑껒께껙껜껨껫껭껴껸껼꼇꼈꼍꼐꼬꼭꼰꼲꼴꼼꼽꼿꽁꽂꽃꽈꽉꽐꽜꽝꽤꽥꽹꾀꾄꾈꾐꾑꾕꾜꾸꾹꾼꿀꿇꿈꿉꿋꿍꿎꿔꿜꿨꿩꿰꿱꿴꿸뀀뀁뀄뀌뀐뀔뀜뀝뀨끄끅끈끊끌끎끓끔끕끗끙끝끼끽낀낄낌낍낏낑나낙낚난낟날낡낢남납낫났낭낮낯낱낳내낵낸낼냄냅냇냈냉냐냑냔냘냠냥너넉넋넌널넒넓넘넙넛넜넝넣네넥넨넬넴넵넷넸넹녀녁년녈념녑녔녕녘녜녠노녹논놀놂놈놉놋농높놓놔놘놜놨뇌뇐뇔뇜뇝뇟뇨뇩뇬뇰뇹뇻뇽누눅눈눋눌눔눕눗눙눠눴눼뉘뉜뉠뉨뉩뉴뉵뉼늄늅늉느늑는늘늙늚늠늡늣능늦늪늬늰늴니닉닌닐닒님닙닛닝닢다닥닦단닫달닭닮닯닳담답닷닸당닺닻닿대댁댄댈댐댑댓댔댕댜더덕덖던덛덜덞덟덤덥덧덩덫덮데덱덴델뎀뎁뎃뎄뎅뎌뎐뎔뎠뎡뎨뎬도독돈돋돌돎돐돔돕돗동돛돝돠돤돨돼됐되된될됨됩됫됴두둑둔둘둠둡둣둥둬뒀뒈뒝뒤뒨뒬뒵뒷뒹듀듄듈듐듕드득든듣들듦듬듭듯등듸디딕딘딛딜딤딥딧딨딩딪따딱딴딸땀땁땃땄땅땋때땍땐땔땜땝땟땠땡떠떡떤떨떪떫떰떱떳떴떵떻떼떽뗀뗄뗌뗍뗏뗐뗑뗘뗬또똑똔똘똥똬똰똴뙁뙈뙤뙨뚜뚝뚠뚤뚫뚬뚱뛔뛰뛴뛸뜀뜁뜅뜨뜩뜬뜯뜰뜸뜹뜻띄띈띌띔띕띠띤띨띰띱띳띵라락란랄람랍랏랐랑랒랖랗래랙랜랠램랩랫랬랭랴략랸럇량러럭런럴럼럽럿렀렁렇레렉렌렐렘렙렛렝려력련렬렴렵렷렸령례롄롑롓로록론롤롬롭롯롱롸롼뢍뢨뢰뢴뢸룀룁룃룅료룐룔룝룟룡루룩룬룰룸룹룻룽뤄뤘뤠뤼뤽륀륄륌륏륑류륙륜률륨륩륫륭르륵른를름릅릇릉릊릍릎리릭린릴림립릿링마막만많맏말맑맒맘맙맛망맞맡맣매맥맨맬맴맵맷맸맹맺먀먁먈먕머먹먼멀멂멈멉멋멍멎멓메멕멘멜멤멥멧멨멩며멱면멸몃몄명몇몌모목몫몬몰몲몸몹못몽뫄뫈뫘뫙뫼묀묄묍묏묑묘묜묠묩묫무묵묶문묻물묽묾뭄뭅뭇뭉뭍뭏뭐뭔뭘뭡뭣뭬뮈뮌뮐뮤뮨뮬뮴뮷므믄믈믐믓미믹민믿밀밂밈밉밋밌밍및밑바박밖밗반받발밝밞밟밤밥밧방밭배백밴밸뱀뱁뱃뱄뱅뱉뱌뱍뱐뱝버벅번벋벌벎범법벗벙벚베벡벤벧벨벰벱벳벴벵벼벽변별볍볏볐병볕볘볜보복볶본볼봄봅봇봉봐봔봤봬뵀뵈뵉뵌뵐뵘뵙뵤뵨부북분붇불붉붊붐붑붓붕붙붚붜붤붰붸뷀뷁뷔뷕뷘뷜뷩뷰뷴뷸븀븃븅브븍븐블븜븝븟비빅빈빌빎빔빕빗빙빚빛빠빡빤빨빪빰빱빳빴빵빻빼빽뺀뺄뺌뺍뺏뺐뺑뺘뺙뺨뻐뻑뻔뻗뻘뻠뻣뻤뻥뻬뼁뼈뼉뼘뼙뼛뼜뼝뽀뽁뽄뽈뽐뽑뽕뽜뽝뽱뾔뾰뿅뿌뿍뿐뿔뿜뿟뿡쀼쀽쁑쁘쁜쁠쁨쁩삐삑삔삘삠삡삣삥사삭삯산삳살삵삶삼삽삿샀상샅새색샌샐샘샙샛샜생샤샥샨샬샴샵샷샹샾섀섄섈섐섕서석섞섟선섣설섦섧섬섭섯섰성섶세섹센셀셈셉셋셌셍셔셕션셜셤셥셧셨셩셰셴셸솅소속솎손솔솖솜솝솟송솥솨솩솬솰솽쇄쇈쇌쇔쇗쇘쇠쇤쇨쇰쇱쇳쇼쇽숀숄숌숍숏숑수숙순숟술숨숩숫숭숯숱숲숴쉈쉐쉑쉔쉘쉠쉥쉬쉭쉰쉴쉼쉽쉿슁슈슉슐슘슛슝스슥슨슬슭슴습슷승시식신싣실싫심십싯싱싶싸싹싻싼쌀쌈쌉쌌쌍쌓쌔쌕쌘쌜쌤쌥쌨쌩썅써썩썬썰썲썸썹썼썽쎄쎈쎌쏀쏘쏙쏜쏟쏠쏢쏨쏩쏭쏴쏵쏸쐈쐐쐤쐬쐰쐴쐼쐽쑈쑤쑥쑨쑬쑴쑵쑹쒀쒔쒜쒸쒼쓩쓰쓱쓴쓸쓺쓿씀씁씌씐씔씜씨씩씬씰씸씹씻씽아악안앉않알앍앎앓암압앗았앙앝앞애액앤앨앰앱앳앴앵야약얀얄얇얌얍얏양얕얗얘얜얠얩어억언얹얻얼얽얾엄업없엇었엉엊엌엎에엑엔엘엠엡엣엥여역엮연열엶엷염엽엾엿였영옅옆옇예옌옐옘옙옛옜오옥온올옭옮옰옳옴옵옷옹옻와왁완왈왐왑왓왔왕왜왝왠왬왯왱외왹왼욀욈욉욋욍요욕욘욜욤욥욧용우욱운울욹욺움웁웃웅워웍원월웜웝웠웡웨웩웬웰웸웹웽위윅윈윌윔윕윗윙유육윤율윰윱윳융윷으윽은을읊음읍읏응읒읓읔읕읖읗의읜읠읨읫이익인일읽읾잃임입잇있잉잊잎자작잔잖잗잘잚잠잡잣잤장잦재잭잰잴잼잽잿쟀쟁쟈쟉쟌쟎쟐쟘쟝쟤쟨쟬저적전절젊점접젓정젖제젝젠젤젬젭젯젱져젼졀졈졉졌졍졔조족존졸졺좀좁좃종좆좇좋좌좍좔좝좟좡좨좼좽죄죈죌죔죕죗죙죠죡죤죵주죽준줄줅줆줌줍줏중줘줬줴쥐쥑쥔쥘쥠쥡쥣쥬쥰쥴쥼즈즉즌즐즘즙즛증지직진짇질짊짐집짓징짖짙짚짜짝짠짢짤짧짬짭짯짰짱째짹짼쨀쨈쨉쨋쨌쨍쨔쨘쨥쨩쩌쩍쩐쩔쩜쩝쩟쩠쩡쩨쩽쪄쪘쪼쪽쫀쫄쫌쫍쫏쫑쫓쫘쫙쫠쫬쫴쬈쬐쬔쬘쬠쬡쭁쭈쭉쭌쭐쭘쭙쭝쭤쭸쭹쮜쮸쯔쯤쯧쯩찌찍찐찔찜찝찡찢찧차착찬찮찰참찹찻찼창찾채책챈챌챔챕챗챘챙챠챤챦챨챰챱챵처척천철첨첩첫첬청체첵첸첼쳄쳅쳇쳉쳐쳔쳤쳬쳰촁초촉촌촐촘촙촛총촤촨촬촹최쵠쵤쵬쵭쵯쵱쵸춈추축춘출춤춥춧충춰췄췌췐취췬췰췸췹췻췽츄츈츌츔츙츠측츤츨츰츱츳층치칙친칟칠칡침칩칫칭카칵칸칼캄캅캇캉캐캑캔캘캠캡캣캤캥캬캭컁커컥컨컫컬컴컵컷컸컹케켁켄켈켐켑켓켕켜켠켤켬켭켯켰켱켸코콕콘콜콤콥콧콩콰콱콴콸쾀쾅쾌쾡쾨쾰쿄쿠쿡쿤쿨쿰쿱쿳쿵쿼퀀퀄퀑퀘퀭퀴퀵퀸퀼큄큅큇큉큐큔큘큠크큭큰클큼큽킁키킥킨킬킴킵킷킹타탁탄탈탉탐탑탓탔탕태택탠탤탬탭탯탰탱탸턍터턱턴털턺텀텁텃텄텅테텍텐텔템텝텟텡텨텬텼톄톈토톡톤톨톰톱톳통톺톼퇀퇘퇴퇸툇툉툐투툭툰툴툼툽툿퉁퉈퉜퉤튀튁튄튈튐튑튕튜튠튤튬튱트특튼튿틀틂틈틉틋틔틘틜틤틥티틱틴틸팀팁팃팅파팍팎판팔팖팜팝팟팠팡팥패팩팬팰팸팹팻팼팽퍄퍅퍼퍽펀펄펌펍펏펐펑페펙펜펠펨펩펫펭펴편펼폄폅폈평폐폘폡폣포폭폰폴폼폽폿퐁퐈퐉퐝푀푄표푠푤푭푯푸푹푼푿풀풂품풉풋풍풔풩퓌퓐퓔퓜퓟퓨퓬퓰퓸퓻퓽프픈플픔픕픗피픽핀필핌핍핏핑하학한할핡핥함합핫항해핵핸핼햄햅햇했행햐향허헉헌헐헒험헙헛헝헤헥헨헬헴헵헷헹혀혁현혈혐협혓혔형혜혠혤혭호혹혼홀홅홈홉홋홍홑화확환활홧황홰홱홴횃횅회획횐횔횝횟횡효횬횰횹횻후훅훈훌훑훔훗훙훠훤훨훰훵훼훽휀휄휑휘휙휜휠휨휩휫휭휴휵휸휼흄흇흉흐흑흔흖흗흘흙흠흡흣흥흩희흰흴흼흽힁히힉힌힐힘힙힛힝';
+var JUA_SET = {};
+Array.from(JUA_SYLLABLES).forEach(function(c){ JUA_SET[c] = true; });
+
+var FILLER_HANGUL = ('가나다라마바사아자차카타파하' +
+  '고구그기노누느니도두드디로루르리모무므미보부브비소수스시오우으이' +
+  '조주즈지초추츠치코쿠크키토투트티포푸프피호후흐히').split('');
+
+var THEMES = { milk:'밀크티 곰', sky:'하늘', mint:'민트' };
+var DIFF_LABEL = { easy:'처음 써요', normal:'보통 연습', small:'작게 연습' };
+var DIFF_BADGE = { easy:'처음 써요 · 큰 칸', normal:'보통 연습 · 중간 칸', small:'작게 연습 · 작은 칸' };
+var DIFF_SUB = {
+  easy:'큰 칸에 천천히, 점선을 따라 써 보세요.',
+  normal:'진한 점선을 따라 쓰고, 마지막 칸은 혼자 써 보세요.',
+  small:'작은 칸에 이름을 통째로 써 보세요.'
+};
+var SUB_PRESET = { p1:'내 이름을 예쁘게 써 봐요', p2:'어린이집 가방에 쏙!' };
+var NAME_CHAR = /[가-힣A-Za-z]/;
+
+var state = { name:'홍길동', subMode:'p1', customSub:'', difficulty:'easy', theme:'milk' };
+
+var $ = function(id){ return document.getElementById(id); };
+var sheetsEl = $('sheets'), sheet1 = $('sheet1'), sheet2 = $('sheet2'), sheet3 = $('sheet3');
+var nameInput = $('nameInput'), nameHint = $('nameHint'), customSub = $('customSub');
+var pvMeta = $('pvMeta');
+
+function esc(s){
+  return String(s).replace(/[&<>"']/g, function(ch){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[ch];
+  });
+}
+function isHangulSyllable(ch){
+  var c = ch.codePointAt(0);
+  return c >= 0xAC00 && c <= 0xD7A3;
+}
+function splitHangul(ch){
+  var code = ch.codePointAt(0) - 0xAC00;
+  var cho = Math.floor(code / 588);
+  var jung = Math.floor((code % 588) / 28);
+  var jong = code % 28;
+  return { cho:CHO[cho], jung:JUNG[jung], jong: jong ? JONG[jong] : '' };
+}
+
+/* ── 밀크티 곰 (곰곰학습지 마스코트) 인라인 SVG ─────────────────── */
+var MC = { ink:'#5B3A22', face:'#FFD9A4', ear:'#E6B172', earIn:'#FF9E82', muzzle:'#FFF4E2', blush:'#FF9C86', eye:'#3B2414', mouth:'#7A3A2A', tongue:'#FF8F8F' };
+function spark4(cx, cy, r){
+  return 'M' + cx + ' ' + (cy - r) + ' Q' + cx + ' ' + cy + ' ' + (cx + r) + ' ' + cy +
+         ' Q' + cx + ' ' + cy + ' ' + cx + ' ' + (cy + r) +
+         ' Q' + cx + ' ' + cy + ' ' + (cx - r) + ' ' + cy +
+         ' Q' + cx + ' ' + cy + ' ' + cx + ' ' + (cy - r) + ' Z';
+}
+function heartPath(cx, cy, s){
+  return 'M ' + cx + ' ' + (cy + s) +
+    ' C ' + (cx - s * 1.4) + ' ' + (cy - s * 0.3) + ' ' + (cx - s * 0.9) + ' ' + (cy - s * 1.6) + ' ' + cx + ' ' + (cy - s * 0.7) +
+    ' C ' + (cx + s * 0.9) + ' ' + (cy - s * 1.6) + ' ' + (cx + s * 1.4) + ' ' + (cy - s * 0.3) + ' ' + cx + ' ' + (cy + s) + ' Z';
+}
+function mascotInner(mood){
+  var base =
+    '<ellipse cx="0" cy="-1.5" rx="22" ry="4.6" fill="#5A3A14" opacity=".15"/>' +
+    '<ellipse cx="-13" cy="-5" rx="8.6" ry="5.4" fill="' + MC.face + '" stroke="' + MC.ink + '" stroke-width="3.4"/>' +
+    '<ellipse cx="13" cy="-5" rx="8.6" ry="5.4" fill="' + MC.face + '" stroke="' + MC.ink + '" stroke-width="3.4"/>' +
+    '<ellipse cx="-13" cy="-4.4" rx="3.6" ry="2.1" fill="' + MC.muzzle + '"/>' +
+    '<ellipse cx="13" cy="-4.4" rx="3.6" ry="2.1" fill="' + MC.muzzle + '"/>' +
+    '<circle cx="-19.5" cy="-50.5" r="10" fill="' + MC.ear + '" stroke="' + MC.ink + '" stroke-width="3.6"/>' +
+    '<circle cx="19.5" cy="-50.5" r="10" fill="' + MC.ear + '" stroke="' + MC.ink + '" stroke-width="3.6"/>' +
+    '<circle cx="-19.5" cy="-50.5" r="5.2" fill="' + MC.earIn + '"/>' +
+    '<circle cx="19.5" cy="-50.5" r="5.2" fill="' + MC.earIn + '"/>' +
+    '<circle cx="-17.6" cy="-52.4" r="1.5" fill="#FFE7D6"/>' +
+    '<circle cx="21.4" cy="-52.4" r="1.5" fill="#FFE7D6"/>' +
+    '<circle cx="0" cy="-30" r="24.5" fill="' + MC.face + '" stroke="' + MC.ink + '" stroke-width="3.8"/>' +
+    '<path d="M-8.6 -44.2 Q-4.8 -50.2 0 -47.2 Q4.8 -50.2 8.6 -44.2 Q4.4 -45.6 0 -43.4 Q-4.4 -45.6 -8.6 -44.2 Z" fill="#FFF2DC"/>' +
+    '<ellipse cx="0" cy="-18.6" rx="12.8" ry="9.4" fill="' + MC.muzzle + '" stroke="#E0A45C" stroke-width="2.2"/>' +
+    '<ellipse cx="-16.8" cy="-22.5" rx="5.2" ry="3.3" fill="' + MC.blush + '" opacity=".85"/>' +
+    '<ellipse cx="16.8" cy="-22.5" rx="5.2" ry="3.3" fill="' + MC.blush + '" opacity=".85"/>' +
+    '<path d="M-4.6 -24.4 Q0 -27.6 4.6 -24.4 Q4.4 -20.4 0 -19.2 Q-4.4 -20.4 -4.6 -24.4 Z" fill="' + MC.eye + '"/>' +
+    '<ellipse cx="-1.5" cy="-24" rx="1.3" ry="0.8" fill="#FFFFFF" opacity=".75"/>';
+
+  var face = '', sparks = '';
+  if (mood === 'cheer') {
+    face =
+      '<ellipse cx="-9.6" cy="-34" rx="4.1" ry="4.9" fill="' + MC.eye + '"/>' +
+      '<ellipse cx="9.6" cy="-34" rx="4.1" ry="4.9" fill="' + MC.eye + '"/>' +
+      '<circle cx="-11" cy="-36" r="1.8" fill="#FFFFFF"/><circle cx="-8" cy="-32.4" r="0.9" fill="#FFFFFF"/>' +
+      '<circle cx="8.2" cy="-36" r="1.8" fill="#FFFFFF"/><circle cx="11.2" cy="-32.4" r="0.9" fill="#FFFFFF"/>' +
+      '<path d="M-6.2 -15.8 Q-5.8 -8.2 0 -8.2 Q5.8 -8.2 6.2 -15.8 Z" fill="' + MC.mouth + '" stroke="' + MC.ink + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<ellipse cx="0" cy="-10.4" rx="2.8" ry="1.7" fill="' + MC.tongue + '"/>' +
+      '<circle cx="-28.6" cy="-15" r="5" fill="' + MC.face + '" stroke="' + MC.ink + '" stroke-width="3.2"/>' +
+      '<circle cx="28.6" cy="-15" r="5" fill="' + MC.face + '" stroke="' + MC.ink + '" stroke-width="3.2"/>' +
+      '<ellipse cx="-28.6" cy="-14.5" rx="1.9" ry="1.3" fill="' + MC.muzzle + '"/>' +
+      '<ellipse cx="28.6" cy="-14.5" rx="1.9" ry="1.3" fill="' + MC.muzzle + '"/>';
+    sparks =
+      '<path d="' + heartPath(30, -47, 4.2) + '" fill="#FF9AAE"/>' +
+      '<path d="' + heartPath(-31, -30, 3.6) + '" fill="#FF9AAE"/>';
+  } else if (mood === 'joy') {
+    face =
+      '<path d="M-14.6 -33.2 Q-9.8 -39.8 -5 -33.2" stroke="' + MC.ink + '" stroke-width="3.4" stroke-linecap="round" fill="none"/>' +
+      '<path d="M5 -33.2 Q9.8 -39.8 14.6 -33.2" stroke="' + MC.ink + '" stroke-width="3.4" stroke-linecap="round" fill="none"/>' +
+      '<path d="M-6.8 -15.4 Q0 -5.2 6.8 -15.4 Z" fill="' + MC.mouth + '" stroke="' + MC.ink + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<ellipse cx="0" cy="-10.6" rx="3.1" ry="1.9" fill="' + MC.tongue + '"/>';
+    sparks =
+      '<path d="' + spark4(29, -63, 5.5) + '" fill="#FFD43B"/>' +
+      '<path d="' + spark4(-32, -44, 4.5) + '" fill="#FFD43B"/>' +
+      '<path d="' + spark4(30, -8, 4) + '" fill="#FFB84D"/>';
+  } else {
+    face =
+      '<ellipse cx="-9.6" cy="-34" rx="3.9" ry="4.5" fill="' + MC.eye + '"/>' +
+      '<ellipse cx="9.6" cy="-34" rx="3.9" ry="4.5" fill="' + MC.eye + '"/>' +
+      '<circle cx="-11" cy="-35.8" r="1.6" fill="#FFFFFF"/><circle cx="8.2" cy="-35.8" r="1.6" fill="#FFFFFF"/>' +
+      '<circle cx="-8.2" cy="-32.5" r="0.7" fill="#FFFFFF"/><circle cx="11" cy="-32.5" r="0.7" fill="#FFFFFF"/>' +
+      '<path d="M-4.8 -15.8 Q-2.4 -12.8 0 -14.8 Q2.4 -12.8 4.8 -15.8" stroke="' + MC.ink + '" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>';
+  }
+  return base + face + sparks;
+}
+function mascotSVG(mood, cls){
+  return '<svg class="' + (cls || 'mascot-svg') + '" viewBox="-40 -74 80 84" aria-hidden="true" focusable="false">' + mascotInner(mood) + '</svg>';
+}
+
+/* ── SVG 글자 그리기 (점선·진한 예시·퍼즐) ──────────────────────── */
+function glyphInfo(ch){
+  var hangul = isHangulSyllable(ch);
+  if (hangul) {
+    if (JUA_SET[ch]) return { w:100, size:82, y:77, family:'Jua', weight:400, jua:true };
+    return { w:100, size:82, y:77, family:'GomNoto', weight:800, jua:false };
+  }
+  return { w:82, size:104, y:76, family:'Jua', weight:400, jua:true };
+}
+function glyphSVG(str, kind){
+  var chars = Array.from(str), n = chars.length;
+  var strokeKind = (kind === 'trace' || kind === 'dash' || kind === 'dashLight');
+  var sw = kind === 'trace' ? 1.55 : (n === 1 ? 1.3 : (n === 2 ? 1.7 : 2.05));
+  var x = 0, parts = [];
+  chars.forEach(function(ch){
+    var info = glyphInfo(ch);
+    var cls;
+    if (strokeKind && !info.jua) {
+      cls = (kind === 'dashLight') ? 'gl-soft-light' : 'gl-soft';
+    } else {
+      cls = { solid:'gl-solid', trace:'gl-trace', dash:'gl-dash', dashLight:'gl-dash-light', grid:'gl-grid' }[kind];
+    }
+    var style = (strokeKind && info.jua) ? ' style="stroke-width:' + sw + '"' : '';
+    parts.push({ x: x + info.w / 2, info: info, cls: cls, style: style, ch: ch });
+    x += info.w;
+  });
+  var texts = parts.map(function(p){
+    return '<text x="' + p.x.toFixed(1) + '" y="' + p.info.y + '" text-anchor="middle" font-size="' + p.info.size + '" font-family="' + p.info.family + '" font-weight="' + p.info.weight + '" class="' + p.cls + '"' + p.style + '>' + esc(p.ch) + '</text>';
+  }).join('');
+  return '<svg viewBox="0 0 ' + x + ' 100" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">' + texts + '</svg>';
+}
+
+/* 십자 안내선: 한 글자는 가운데 십자, 여러 글자는 글자칸마다 세로 구분선 */
+function guideHTML(target){
+  var ws;
+  if (typeof target === 'number') {
+    ws = [];
+    for (var i = 0; i < target; i++) ws.push(100);
+  } else {
+    ws = Array.from(target).map(function(ch){ return glyphInfo(ch).w; });
+  }
+  var total = ws.reduce(function(a, b){ return a + b; }, 0);
+  var s = '<i class="gl gl-h"></i>';
+  if (ws.length <= 1) {
+    s += '<i class="gl gl-v" style="left:50%"></i>';
+  } else {
+    var acc = 0;
+    for (var k = 0; k < ws.length - 1; k++) {
+      acc += ws[k];
+      s += '<i class="gl gl-v" style="left:' + (acc / total * 100).toFixed(2) + '%"></i>';
+    }
+  }
+  return s;
+}
+
+/* ── 제목: 나는 [이름]이에요!/예요! (받침에 맞춰 자동) ────────────── */
+function titleFor(name){
+  var chars = Array.from(name), last = chars[chars.length - 1];
+  var suffix = '이에요';
+  if (isHangulSyllable(last)) {
+    suffix = splitHangul(last).jong ? '이에요' : '예요';
+  } else if (/[aeiouyAEIOUY]/.test(last)) {
+    suffix = '예요';
+  }
+  return '나는 <span class="nm">' + esc(name) + '</span>' + suffix + '!';
+}
+function decomposeHTML(ch){
+  if (isHangulSyllable(ch)) {
+    var s = splitHangul(ch);
+    var parts = [s.cho, s.jung];
+    if (s.jong) parts.push(s.jong);
+    return '<span class="ch">' + ch + '</span><span class="eq">=</span>' +
+      parts.map(function(p, i){ return (i ? '<span class="plus">+</span>' : '') + '<span class="jamo">' + p + '</span>'; }).join('') +
+      '<span class="decomp-note">소리 내어 읽어 봐요</span>';
+  }
+  var up = ch.toUpperCase(), low = ch.toLowerCase();
+  var chips = up === low ? ['[' + ch + ']'] : ['대문자 ' + up, '소문자 ' + low];
+  return '<span class="ch">' + esc(ch) + '</span><span class="eq">=</span>' +
+    chips.map(function(p, i){ return (i ? '<span class="plus">+</span>' : '') + '<span class="jamo">' + esc(p) + '</span>'; }).join('') +
+    '<span class="decomp-note">소리 내어 읽어 봐요</span>';
+}
+
+/* ── 시트 공통 머리말·꼬리말 ──────────────────────────────────── */
+function sheetHead(pageNo){
+  return '<header class="s-head">' +
+    '<div class="s-brand">' + mascotSVG('idle', '') +
+      '<b>곰곰학습지</b><em>· 이름 따라쓰기</em></div>' +
+    '<span class="s-pill">' + pageNo + ' / 3쪽</span>' +
+  '</header>';
+}
+function sheetFoot(pageNo){
+  var lock = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  return '<footer class="s-foot">' +
+    '<span class="lock">' + lock + '이 시트는 이 기기 안에서만 만들어졌어요</span>' +
+    '<span>' + pageNo + ' / 3</span>' +
+  '</footer>';
+}
+function objectParticle(last){
+  if (isHangulSyllable(last)) return splitHangul(last).jong ? '을' : '를';
+  return /[aeiouyAEIOUY]/.test(last) ? '를' : '을';
+}
+function currentSubtitle(){
+  if (state.subMode === 'custom') return state.customSub.trim();
+  return SUB_PRESET[state.subMode] || '';
+}
+
+/* ── 1쪽: 큰 글자 인사 + 따라쓰기 ──────────────────────────────── */
+function buildSheet1(){
+  var name = state.name, chars = Array.from(name), n = chars.length;
+  var rowChars = (n === 1) ? [chars[0], chars[0]] : chars;
+  var rows = rowChars.map(function(ch){
+    return '<div class="trace-row">' +
+      '<div class="cell">' + guideHTML(1) +
+        '<div class="glyph">' + glyphSVG(ch, 'trace') + '</div>' +
+        '<span class="cell-tag">따라 써요</span>' +
+      '</div>' +
+      '<div class="side">' +
+        '<div class="decomp">' + decomposeHTML(ch) + '</div>' +
+        '<div class="write-box">' + guideHTML(1) +
+          '<span class="write-hint">여기에 써 보세요</span>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+  var sub = currentSubtitle();
+  return sheetHead(1) +
+    '<div class="s-body">' +
+      '<div class="p1-hero">' +
+        '<div class="p1-text">' +
+          '<h2 class="p1-title len-' + n + '">' + titleFor(name) + '</h2>' +
+          (sub ? '<p class="p1-sub">' + esc(sub) + '</p>' : '') +
+        '</div>' +
+        '<div class="p1-mascot">' +
+          '<div class="bubble">' + esc(name) + ', 멋지게 써 보자!</div>' +
+          mascotSVG('cheer', 'mascot-svg') +
+        '</div>' +
+      '</div>' +
+      '<div class="p1-rows">' + rows + '</div>' +
+    '</div>' +
+    sheetFoot(1);
+}
+
+/* ── 2쪽: 반복 연습장 ─────────────────────────────────────────── */
+function p2Plan(chars, name, diff){
+  var n = chars.length, rows = [];
+  if (diff === 'easy') {
+    if (n === 1) {
+      rows.push({ t:name, full:true }, { t:name, full:true }, { t:name, full:true });
+    } else {
+      chars.forEach(function(c){ rows.push({ t:c, full:false }); });
+      if (n <= 3) rows.push({ t:name, full:true });
+    }
+  } else if (diff === 'normal') {
+    var per = n <= 1 ? 4 : (n === 2 ? 3 : (n === 3 ? 2 : 1));
+    chars.forEach(function(c){ for (var i = 0; i < per; i++) rows.push({ t:c, full:false }); });
+  } else {
+    var cnt = n <= 3 ? 8 : (n === 4 ? 7 : 6);
+    for (var k = 0; k < cnt; k++) rows.push({ t:name, full:true });
+  }
+  return rows;
+}
+function buildSheet2(){
+  var name = state.name, chars = Array.from(name);
+  var plan = p2Plan(chars, name, state.difficulty);
+  var rows = plan.map(function(r){
+    return '<div class="p2-row">' +
+      '<div class="p2-cell solid">' + guideHTML(r.t) + '<div class="glyph">' + glyphSVG(r.t, 'solid') + '</div></div>' +
+      '<div class="p2-cell">' + guideHTML(r.t) + '<div class="glyph">' + glyphSVG(r.t, 'dash') + '</div></div>' +
+      '<div class="p2-cell">' + guideHTML(r.t) + '<div class="glyph">' + glyphSVG(r.t, 'dashLight') + '</div></div>' +
+      '<div class="p2-cell blank">' + guideHTML(r.t) + '</div>' +
+    '</div>';
+  }).join('');
+  var legend = ['진한 예시', '진한 점선', '흐린 점선', '혼자 쓰기'].map(function(t, i){
+    return '<div class="lg"><b>' + (i + 1) + '</b>' + t + '</div>';
+  }).join('');
+  return sheetHead(2) +
+    '<div class="s-body">' +
+      '<div class="p2-head">' +
+        '<div>' +
+          '<h2 class="p2-title">' + '<span class="nm">' + esc(name) + '</span>, 한 번 더 써 봐요!</h2>' +
+          '<p class="p2-sub">' + DIFF_SUB[state.difficulty] + '</p>' +
+        '</div>' +
+        '<span class="p2-badge">' + DIFF_BADGE[state.difficulty] + '</span>' +
+      '</div>' +
+      '<div class="p2-legend">' + legend + '</div>' +
+      '<div class="p2-rows">' + rows + '</div>' +
+    '</div>' +
+    sheetFoot(2);
+}
+
+/* ── 3쪽: 응용 놀이 & 완주 ────────────────────────────────────── */
+function mulberry32(a){
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffle(arr, rng){
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(rng() * (i + 1));
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function buildPuzzle(uniqChars){
+  var total = 24;
+  /* 이름 글자 찾기 — 희영님 피드백(2026-12-26): 찾기 쉽지 않게 이름 글자는 판에 각 글자
+     정확히 1개씩만 숨긴다(홍길동 → 홍×1, 길×1, 동×1). 방해 글자에는 이름 글자가 절대
+     섞이지 않게 거르고, 24칸이 되도록 방해 글자로만 나머지를 채운다. */
+  var targets = uniqChars.slice();
+  var allHangul = uniqChars.every(isHangulSyllable);
+  var pool;
+  if (allHangul) {
+    pool = FILLER_HANGUL.filter(function(c, i, a){ return uniqChars.indexOf(c) < 0 && a.indexOf(c) === i; });
+  } else {
+    var upNames = uniqChars.map(function(c){ return c.toUpperCase(); });
+    pool = 'ABCDEFGHJKLMNPQRSTUVWXYZ'.split('').filter(function(c){ return upNames.indexOf(c) < 0; });
+  }
+  var seed = 7;
+  Array.from(state.name).forEach(function(c){ seed = (seed * 31 + c.codePointAt(0)) >>> 0; });
+  var rng = mulberry32(seed + 20261223);
+  var need = total - targets.length;
+  var shuffled = shuffle(pool.slice(), rng);
+  var fillers = [];
+  for (var i = 0; i < need; i++) fillers.push(shuffled[i % shuffled.length]);
+  var cells = shuffle(targets.concat(fillers), rng);
+  return { cells:cells, count:targets.length, per: 1 };
+}
+function stampStar(){
+  var pts = [];
+  for (var i = 0; i < 10; i++) {
+    var ang = (-90 + i * 36) * Math.PI / 180;
+    var r = i % 2 === 0 ? 38 : 18.5;
+    pts.push((50 + r * Math.cos(ang)).toFixed(2) + ' ' + (53 + r * Math.sin(ang)).toFixed(2));
+  }
+  return '<svg class="stamp-svg" viewBox="0 0 100 100" aria-hidden="true"><polygon class="stamp-shape" points="' + pts.join(' ') + '"/>' +
+    '<circle class="stamp-eye" cx="41" cy="46" r="3.2"/><circle class="stamp-eye" cx="59" cy="46" r="3.2"/>' +
+    '<path class="stamp-face" d="M42 58 Q50 66 58 58"/></svg>';
+}
+function stampHeart(){
+  return '<svg class="stamp-svg" viewBox="0 0 100 100" aria-hidden="true"><path class="stamp-shape" d="M50 86 C 20 64 8 44 14 30 C 20 16 40 14 50 30 C 60 14 80 16 86 30 C 92 44 80 64 50 86 Z"/>' +
+    '<circle class="stamp-eye" cx="40" cy="46" r="3.2"/><circle class="stamp-eye" cx="60" cy="46" r="3.2"/>' +
+    '<path class="stamp-face" d="M41 57 Q50 66 59 57"/></svg>';
+}
+function buildSheet3(){
+  var name = state.name, chars = Array.from(name);
+  var uniq = chars.filter(function(c, i, a){ return a.indexOf(c) === i; });
+  var puzzle = buildPuzzle(uniq);
+  var cellsHTML = puzzle.cells.map(function(ch){
+    return '<div class="pz">' + guideHTML(1) + '<div class="glyph">' + glyphSVG(ch, 'grid') + '</div></div>';
+  }).join('');
+  var targetsLabel = uniq.map(function(c){ return esc(c); }).join(' · ');
+  var stamps = [
+    { svg:stampStar(), cap:'바르게 앉아 썼어요' },
+    { svg:stampHeart(), cap:'끝까지 썼어요' },
+    { svg:stampStar(), cap:'이름을 완성했어요' }
+  ].map(function(s, i){
+    return '<div class="stamp">' + s.svg + '<div class="stamp-cap"><i>' + (i + 1) + '</i>' + s.cap + '</div></div>';
+  }).join('');
+  return sheetHead(3) +
+    '<div class="s-body">' +
+      '<div class="p3-head">' +
+        '<h2 class="p3-title"><span class="nm">' + esc(name) + '</span>, 이름 완성!</h2>' +
+        '<p class="p3-sub">찾기 놀이를 하고, 칭찬 스탬프를 색칠해 보세요.</p>' +
+      '</div>' +
+      '<div class="p3-body">' +
+        '<section class="p3-sec">' +
+          '<div class="sec-head"><span class="sec-num">1</span><h3 class="sec-title">이름 글자 찾기</h3>' +
+            '<span class="sec-desc"><b>' + targetsLabel + '</b>' + objectParticle(uniq[uniq.length - 1]) + (uniq.length > 1 ? ' 1개씩 찾아 동그라미 해 보세요!' : ' 찾아 동그라미 해 보세요!') + '<span class="cnt">' + (uniq.length > 1 ? '각 1개 · ' : '') + '모두 ' + puzzle.count + '개</span></span>' +
+          '</div>' +
+          '<div class="puzzle">' + cellsHTML + '</div>' +
+        '</section>' +
+        '<section class="p3-sec">' +
+          '<div class="sec-head"><span class="sec-num">2</span><h3 class="sec-title">칭찬 스탬프 색칠하기</h3>' +
+            '<span class="sec-desc">다 썼으면 별과 하트를 마음껏 색칠해요!</span>' +
+          '</div>' +
+          '<div class="stamps">' + stamps + '</div>' +
+        '</section>' +
+        '<section class="finish">' +
+          '<div class="seal">참 잘<br>했어요</div>' +
+          '<div class="finish-main">' +
+            '<h3>다 썼어요!</h3>' +
+            '<div class="date-line">20<span class="ul"></span>년 <span class="ul"></span>월 <span class="ul"></span>일</div>' +
+            '<div class="checks">' +
+              '<div class="chk"><i class="cbox"></i>이름을 끝까지 썼어요</div>' +
+              '<div class="chk"><i class="cbox"></i>이름을 소리 내어 읽었어요</div>' +
+            '</div>' +
+            '<div class="sign">보호자·선생님 확인 <span class="line"></span></div>' +
+          '</div>' +
+          '<div class="finish-mascot">' + mascotSVG('joy', 'mascot-svg') + '<span class="mini-bubble">' + esc(name) + ', 최고예요!</span></div>' +
+        '</section>' +
+      '</div>' +
+    '</div>' +
+    sheetFoot(3);
+}
+
+/* ── 렌더링 & 배율 ─────────────────────────────────────────────── */
+function render(){
+  sheetsEl.setAttribute('data-theme', state.theme);
+  sheet1.innerHTML = buildSheet1();
+  sheet2.innerHTML = buildSheet2();
+  sheet3.innerHTML = buildSheet3();
+  pvMeta.textContent = state.name + ' · ' + DIFF_LABEL[state.difficulty] + ' · ' + THEMES[state.theme];
+}
+var PAGE_W_PX = 210 / 25.4 * 96;
+function fitSheets(){
+  var wraps = sheetsEl.querySelectorAll('.sheet-wrap');
+  for (var i = 0; i < wraps.length; i++) {
+    var w = wraps[i].clientWidth;
+    if (w) wraps[i].style.setProperty('--s', (w / PAGE_W_PX).toFixed(4));
+  }
+}
+
+var composing = false;
+function onName(raw, isComposing){
+  var valid = Array.from(raw).filter(function(ch){ return NAME_CHAR.test(ch); }).join('');
+  if (!valid) {
+    nameHint.textContent = raw.trim() ? '한글과 영문만 넣을 수 있어요.' : '이름을 한 글자 이상 입력해 주세요.';
+    nameHint.classList.add('warn');
+    return;
+  }
+  var validChars = Array.from(valid);
+  var sliced = validChars.slice(0, 5).join('');
+  var warn = false, msg = sliced.length + '글자 · 이름을 바꾸면 미리보기가 바로 바뀌어요';
+  if (validChars.length > 5) { warn = true; msg = '이름은 5글자까지 가장 예쁘게 나와요. 앞 5글자로 만들어 드릴게요.'; }
+  else if (valid !== raw.replace(/\s/g, '')) { warn = true; msg = '띄어쓰기와 기호는 넣지 않았어요.'; }
+  nameHint.textContent = msg;
+  nameHint.classList.toggle('warn', warn);
+  if (!isComposing && nameInput.value !== sliced) nameInput.value = sliced;
+  if (sliced !== state.name) { state.name = sliced; render(); }
+}
+nameInput.addEventListener('compositionstart', function(){ composing = true; });
+nameInput.addEventListener('compositionend', function(){ composing = false; onName(nameInput.value, false); });
+nameInput.addEventListener('input', function(e){
+  if (composing || e.isComposing) return;
+  onName(nameInput.value, false);
+});
+
+document.querySelectorAll('input[name="subMode"]').forEach(function(r){
+  r.addEventListener('change', function(){
+    state.subMode = r.value;
+    document.querySelectorAll('.seg-opt').forEach(function(l){ l.classList.toggle('on', l.querySelector('input').checked); });
+    customSub.hidden = state.subMode !== 'custom';
+    if (state.subMode === 'custom' && !composing) customSub.focus();
+    render();
+  });
+});
+customSub.addEventListener('compositionstart', function(){ composing = true; });
+customSub.addEventListener('compositionend', function(){ composing = false; onCustomSub(); });
+customSub.addEventListener('input', function(e){ if (composing || e.isComposing) return; onCustomSub(); });
+function onCustomSub(){
+  var v = Array.from(customSub.value.trim()).slice(0, 28).join('');
+  if (customSub.value.trim().length > 28 && !composing) customSub.value = v;
+  if (v !== state.customSub) { state.customSub = v; render(); }
+}
+
+document.querySelectorAll('input[name="diff"]').forEach(function(r){
+  r.addEventListener('change', function(){
+    if (!r.checked) return;
+    state.difficulty = r.value;
+    document.querySelectorAll('.diff-opt').forEach(function(l){ l.classList.toggle('on', l.querySelector('input').checked); });
+    render();
+  });
+});
+
+document.querySelectorAll('.theme-opt').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    state.theme = btn.getAttribute('data-theme');
+    document.querySelectorAll('.theme-opt').forEach(function(b){
+      var on = b === btn;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    render();
+  });
+});
+
+$('printBtn').addEventListener('click', function(){
+  if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  window.print();
+});
+
+/* ── 시작 ─────────────────────────────────────────────────────── */
+$('brandBear').innerHTML = mascotSVG('idle', '');
+render();
+fitSheets();
+if (window.ResizeObserver) new ResizeObserver(fitSheets).observe(sheetsEl);
+window.addEventListener('resize', fitSheets);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitSheets(); });
+window.addEventListener('beforeprint', fitSheets);
+})();
+</script>
+</body>
+</html>

@@ -124,6 +124,36 @@ button{font-family:inherit}
 .sheet-wrap{position:relative;width:100%;aspect-ratio:210/297}
 .pv-note{margin:12px 2px 0;font-size:11.5px;color:#9A8270;font-weight:700;text-align:right}
 
+/* ── 곰곰학습지 돌아가기 링크 · 스토어 게이트 ──────────────────── */
+.gom-topbar{max-width:1320px;margin:0 auto;padding:14px 20px 0}
+.gom-back{
+  display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
+  border:1.5px solid #EAD7C3;background:#FFFDF9;font-family:'GomNoto',sans-serif;
+  font-size:13px;font-weight:800;color:#7A5A43;text-decoration:none;line-height:1.2;
+  box-shadow:0 2px 8px rgba(120,80,40,.06);
+}
+.gom-back:hover{border-color:#C98B5B;color:#5B3A22}
+.gom-gate{display:none}
+html.gom-gate-on .app,html.gom-gate-on .gom-topbar{display:none !important}
+html.gom-gate-on .gom-gate{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px 16px}
+.gom-gate-card{
+  width:100%;max-width:430px;text-align:center;background:#FFFDF9;border:2px solid #FFCE6B;
+  border-radius:26px;padding:30px 22px 26px;box-shadow:0 10px 30px rgba(120,80,40,.12);
+}
+.gom-gate-icon{
+  width:66px;height:66px;margin:0 auto 12px;border-radius:50%;background:#FFF1D6;border:2px solid #FFD98A;
+  display:flex;align-items:center;justify-content:center;
+}
+.gom-gate-icon svg{width:32px;height:32px;display:block}
+.gom-gate-card h1{font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:25px;line-height:1.25;margin:0 0 8px;color:#5B3A22;word-break:keep-all}
+.gom-gate-card p{margin:0 0 18px;font-size:14px;font-weight:700;color:#8A6B52;line-height:1.55;word-break:keep-all}
+.gom-gate-back{
+  display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:13px 16px;
+  border-radius:16px;background:#FFB84D;color:#3D2E1E;font-family:'Jua','GomNoto',sans-serif;
+  font-size:18px;text-decoration:none;box-shadow:0 3px 0 #E8930C;
+}
+.gom-gate-back:hover{filter:brightness(1.03)}
+
 /* ── 테마 색상 (시트 내부 전용) ───────────────────────────────── */
 .sheets[data-theme="milk"]{
   --bg:#FFF9F0;--card:#FFFDF8;--soft:#F9EAD8;--soft2:#F3DEC7;
@@ -272,6 +302,7 @@ button{font-family:inherit}
   .panel{position:static;max-height:none;overflow:visible}
   .sheets{grid-template-columns:minmax(0,1fr)}
   .pv-note{text-align:left}
+  .gom-topbar{padding:12px 14px 0}
 }
 @media (max-width:420px){
   .app{padding:10px;gap:10px}
@@ -299,8 +330,47 @@ button{font-family:inherit}
   *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
 }
 </style>
+<script>
+/* ── 곰곰학습지 스토어 게이트 — /store/name/ 에서만 동작한다 ──────────
+   Flutter /store/ 와 같은 오리진의 localStorage(`worksheet_app:local_store_v1`) 안
+   settings.license_hash 가 유효한 해제 해시일 때만 생성기를 연다.
+   해제 해시 = lib/core/pack_access.dart 의 kLicenseCodeHashes ∪ kFriendCodeHashes
+   (17357F30 · 607D1841 · 7CBAAA05 — 코드를 바꾸면 여기도 같이 고친다).
+   지인용 루트(/gom-worksheet/name/)는 잠금 없이 바로 열린다. */
+(function(){
+  var GOM_UNLOCK_HASHES = ['17357F30', '607D1841', '7CBAAA05'];
+  var GOM_STORE_KEY = 'worksheet_app:local_store_v1';
+  var path = location.pathname || '';
+  if (!/\/store\/name(\/|$)/.test(path)) return;
+  var unlocked = false;
+  try {
+    var raw = localStorage.getItem(GOM_STORE_KEY);
+    if (raw) {
+      var snap = JSON.parse(raw);
+      var h = snap && snap.settings && snap.settings.license_hash;
+      if (typeof h === 'string' && GOM_UNLOCK_HASHES.indexOf(h.toUpperCase()) >= 0) unlocked = true;
+    }
+  } catch (e) { unlocked = false; }
+  if (!unlocked) document.documentElement.classList.add('gom-gate-on');
+})();
+</script>
 </head>
 <body>
+<div class="gom-topbar no-print">
+  <a class="gom-back" href="../">← 곰곰학습지로 돌아가기</a>
+</div>
+
+<div class="gom-gate no-print" id="gomGate" role="dialog" aria-labelledby="gomGateTitle">
+  <div class="gom-gate-card">
+    <div class="gom-gate-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#B45309" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+    </div>
+    <h1 id="gomGateTitle">구매자 특전이에요!</h1>
+    <p>곰곰학습지 스토어에서 구매 코드를 입력하면 바로 열려요.</p>
+    <a class="gom-gate-back" href="../">돌아가기</a>
+  </div>
+</div>
+
 <div class="app">
   <aside class="panel no-print" aria-label="따라쓰기 설정">
     <div class="brand">
@@ -712,15 +782,15 @@ function shuffle(arr, rng){
   return arr;
 }
 function buildPuzzle(uniqChars){
-  var n = uniqChars.length;
-  var per = n === 1 ? 5 : (n === 2 ? 4 : (n === 3 ? 3 : 2));
   var total = 24;
-  var targets = [];
-  uniqChars.forEach(function(c){ for (var i = 0; i < per; i++) targets.push(c); });
+  /* 이름 글자 찾기 — 희영님 피드백(2026-12-26): 찾기 쉽지 않게 이름 글자는 판에 각 글자
+     정확히 1개씩만 숨긴다(홍길동 → 홍×1, 길×1, 동×1). 방해 글자에는 이름 글자가 절대
+     섞이지 않게 거르고, 24칸이 되도록 방해 글자로만 나머지를 채운다. */
+  var targets = uniqChars.slice();
   var allHangul = uniqChars.every(isHangulSyllable);
   var pool;
   if (allHangul) {
-    pool = FILLER_HANGUL.filter(function(c){ return uniqChars.indexOf(c) < 0; });
+    pool = FILLER_HANGUL.filter(function(c, i, a){ return uniqChars.indexOf(c) < 0 && a.indexOf(c) === i; });
   } else {
     var upNames = uniqChars.map(function(c){ return c.toUpperCase(); });
     pool = 'ABCDEFGHJKLMNPQRSTUVWXYZ'.split('').filter(function(c){ return upNames.indexOf(c) < 0; });
@@ -728,9 +798,12 @@ function buildPuzzle(uniqChars){
   var seed = 7;
   Array.from(state.name).forEach(function(c){ seed = (seed * 31 + c.codePointAt(0)) >>> 0; });
   var rng = mulberry32(seed + 20261223);
-  var fillers = shuffle(pool.slice(), rng).slice(0, total - targets.length);
+  var need = total - targets.length;
+  var shuffled = shuffle(pool.slice(), rng);
+  var fillers = [];
+  for (var i = 0; i < need; i++) fillers.push(shuffled[i % shuffled.length]);
   var cells = shuffle(targets.concat(fillers), rng);
-  return { cells:cells, count:targets.length };
+  return { cells:cells, count:targets.length, per: 1 };
 }
 function stampStar(){
   var pts = [];
@@ -772,7 +845,7 @@ function buildSheet3(){
       '<div class="p3-body">' +
         '<section class="p3-sec">' +
           '<div class="sec-head"><span class="sec-num">1</span><h3 class="sec-title">이름 글자 찾기</h3>' +
-            '<span class="sec-desc"><b>' + targetsLabel + '</b>' + objectParticle(uniq[uniq.length - 1]) + ' 모두 찾아 동그라미 치세요!<span class="cnt">모두 ' + puzzle.count + '개</span></span>' +
+            '<span class="sec-desc"><b>' + targetsLabel + '</b>' + objectParticle(uniq[uniq.length - 1]) + (uniq.length > 1 ? ' 1개씩 찾아 동그라미 해 보세요!' : ' 찾아 동그라미 해 보세요!') + '<span class="cnt">' + (uniq.length > 1 ? '각 1개 · ' : '') + '모두 ' + puzzle.count + '개</span></span>' +
           '</div>' +
           '<div class="puzzle">' + cellsHTML + '</div>' +
         '</section>' +
