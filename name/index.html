@@ -13,7 +13,7 @@
 @font-face{font-family:'GomNoto';src:url('fonts/NotoSansKR-ExtraBold.ttf') format('truetype');font-weight:800;font-display:swap}
 
 *{box-sizing:border-box}
-html,body{margin:0;padding:0}
+html,body{margin:0;padding:0;overscroll-behavior:none}
 body{
   font-family:'GomNoto','Apple SD Gothic Neo','Malgun Gothic',sans-serif;
   background:
@@ -298,14 +298,18 @@ html.gom-view-draw .app{display:none !important}
 .char-tab.on{border-color:#C98B5B;background:#FDF0E2;box-shadow:0 0 0 2px rgba(201,139,91,.18)}
 .char-tab .tab-no{display:block;font-family:'GomNoto',sans-serif;font-size:10px;font-weight:800;color:#B79A84;margin-bottom:2px;line-height:1}
 .char-tab.has-ink::after{content:'';position:absolute;right:7px;top:7px;width:8px;height:8px;border-radius:50%;background:#58B094}
-.draw-canvas-wrap{position:relative;width:100%;max-width:520px;aspect-ratio:1/1;margin:0 auto;background:var(--card,#FFFDF8);border:2px solid var(--line,#E8CFB8);border-radius:22px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.draw-pad{position:relative;margin:0 -10px;padding:10px;border-radius:30px;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.draw-canvas-wrap{position:relative;width:100%;max-width:520px;aspect-ratio:1/1;margin:0 auto;background:var(--card,#FFFDF8);border:2px solid var(--line,#E8CFB8);border-radius:22px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;touch-action:none;overscroll-behavior:none;overscroll-behavior:contain}
 .draw-cross-h,.draw-cross-v{position:absolute;pointer-events:none;z-index:1}
 .draw-cross-h{left:0;right:0;top:50%;border-top:.32mm dashed var(--guide,#EDDBC9)}
 .draw-cross-v{top:0;bottom:0;left:50%;border-left:.32mm dashed var(--guide,#EDDBC9)}
 .draw-guide{position:absolute;inset:6.5%;pointer-events:none;z-index:1}
 .draw-guide .glyph{position:absolute;inset:0;display:block}
 .draw-guide .glyph svg{width:100%;height:100%;display:block;overflow:visible}
-.draw-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;z-index:2}
+.draw-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none;cursor:crosshair;z-index:2}
+/* 손가락이 캔버스에 닿아 글씨를 쓰는 동안에만 페이지 스크롤을 잠근다(떼면 바로 해제 → 캔버스 바깥 스크롤은 그대로 가능) */
+html.gom-drawing,html.gom-drawing body{overflow:hidden !important;overscroll-behavior:none !important;touch-action:none !important}
+html.gom-drawing body{padding-right:var(--gom-lock-sbw,0px)}
 .draw-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
 .draw-nav-btn{display:inline-flex;align-items:center;gap:6px;padding:11px 16px;border-radius:16px;border:1.5px solid #EAD7C3;background:#FFFDF9;font-family:'GomNoto',sans-serif;font-size:14.5px;font-weight:800;color:#5B3A22;cursor:pointer}
 .draw-nav-btn:disabled{opacity:.4;cursor:default}
@@ -496,10 +500,12 @@ html.gom-view-draw .app{display:none !important}
   <div class="draw-stage">
     <div class="draw-main">
       <div class="draw-char-tabs" id="drawCharTabs" role="tablist" aria-label="글자 고르기"></div>
-      <div class="draw-canvas-wrap" id="drawCanvasWrap">
-        <i class="draw-cross-h"></i><i class="draw-cross-v"></i>
-        <div class="draw-guide" id="drawGuide"></div>
-        <canvas id="drawCanvas" class="draw-canvas" aria-label="이름 따라쓰기 캔버스"></canvas>
+      <div class="draw-pad" id="drawPad">
+        <div class="draw-canvas-wrap" id="drawCanvasWrap">
+          <i class="draw-cross-h"></i><i class="draw-cross-v"></i>
+          <div class="draw-guide" id="drawGuide"></div>
+          <canvas id="drawCanvas" class="draw-canvas" draggable="false" aria-label="이름 따라쓰기 캔버스"></canvas>
+        </div>
       </div>
       <div class="draw-nav">
         <button type="button" class="draw-nav-btn" id="drawPrev">← 이전 글자</button>
@@ -585,7 +591,7 @@ var pvMeta = $('pvMeta');
 
 /* ── 화면에 직접 따라 쓰기 모드(✍️) 상태 ─────────────────────── */
 var drawApp = $('drawApp'), drawNameInput = $('drawNameInput'), drawNameHint = $('drawNameHint');
-var drawCharTabs = $('drawCharTabs'), drawGuide = $('drawGuide'), drawCanvas = $('drawCanvas');
+var drawCharTabs = $('drawCharTabs'), drawGuide = $('drawGuide'), drawCanvas = $('drawCanvas'), drawCanvasWrap = $('drawCanvasWrap'), drawPad = $('drawPad');
 var drawPos = $('drawPos'), drawPrev = $('drawPrev'), drawNext = $('drawNext');
 var drawUndo = $('drawUndo'), drawClearChar = $('drawClearChar'), drawClearAll = $('drawClearAll'), drawDone = $('drawDone');
 var drawPraise = $('drawPraise'), praiseMascot = $('praiseMascot'), praiseMsg = $('praiseMsg'), praiseClose = $('praiseClose');
@@ -1220,10 +1226,66 @@ function drawPointFromEvent(e){
   var r = drawCanvas.getBoundingClientRect();
   return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
 }
+
+/* ── 그리는 동안 스크롤 잠금 ─────────────────────────────────────
+   touch-action:none 만으로는 안드로이드 인앱 웹뷰·iOS 사파리·다른 손가락(손바닥)이
+   화면에 닿는 경우에 스크롤이 새는 일이 있다. 캔버스에 손가락이 닿아 획을 그리는
+   동안에만 문서 스크롤을 잠그고(overflow:hidden + touch-action:none), 손을 떼거나
+   pointercancel·포커스 이탈이 나면 바로 풀어 원래 스크롤 위치로 되돌린다. */
+var drawScrollLockY = null;
+function lockDrawScroll(){
+  if (drawScrollLockY !== null) return;
+  var docEl = document.documentElement;
+  drawScrollLockY = window.pageYOffset || docEl.scrollTop || (document.body ? document.body.scrollTop : 0) || 0;
+  var sbw = window.innerWidth - docEl.clientWidth;
+  try { docEl.style.setProperty('--gom-lock-sbw', (sbw > 0 ? sbw : 0) + 'px'); } catch (_) {}
+  docEl.classList.add('gom-drawing');
+  if (Math.abs((window.pageYOffset || 0) - drawScrollLockY) > 0.5) {
+    try { window.scrollTo(0, drawScrollLockY); } catch (_) {}
+  }
+}
+function unlockDrawScroll(){
+  if (drawScrollLockY === null) return;
+  var y = drawScrollLockY;
+  drawScrollLockY = null;
+  var docEl = document.documentElement;
+  docEl.classList.remove('gom-drawing');
+  try { docEl.style.removeProperty('--gom-lock-sbw'); } catch (_) {}
+  if (Math.abs((window.pageYOffset || 0) - y) > 0.5) {
+    try { window.scrollTo(0, y); } catch (_) {}
+  }
+}
+
+/* 터치 기본 동작(스크롤·확대·길게 누르기 메뉴)을 캔버스 안에서 막는다. passive:false 필수 */
+function onDrawTouch(e){
+  if (e.cancelable) e.preventDefault();
+}
+['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach(function(t){
+  drawCanvas.addEventListener(t, onDrawTouch, { passive: false });
+  drawCanvasWrap.addEventListener(t, onDrawTouch, { passive: false });
+  if (drawPad) drawPad.addEventListener(t, onDrawTouch, { passive: false });
+});
+/* 획을 그리는 동안에는 다른 손가락이 화면 다른 곳에 닿아도 스크롤되지 않게 문서 전체에서 막는다 */
+function blockTouchWhileDrawing(e){
+  if (activePointer === null) return;
+  if (e.cancelable) e.preventDefault();
+}
+document.addEventListener('touchstart', blockTouchWhileDrawing, { passive: false });
+document.addEventListener('touchmove', blockTouchWhileDrawing, { passive: false });
+function blockDrawMenu(e){ e.preventDefault(); }
+drawCanvas.addEventListener('contextmenu', blockDrawMenu);
+drawCanvasWrap.addEventListener('contextmenu', blockDrawMenu);
+if (drawPad) drawPad.addEventListener('contextmenu', blockDrawMenu);
+drawCanvas.addEventListener('dragstart', blockDrawMenu);
+window.addEventListener('blur', function(){ if (activePointer !== null) finishDrawStroke({ pointerId: activePointer }); });
+document.addEventListener('visibilitychange', function(){ if (document.hidden && activePointer !== null) finishDrawStroke({ pointerId: activePointer }); });
+
 drawCanvas.addEventListener('pointerdown', function(e){
   if (e.pointerType === 'mouse' && e.button !== 0) return;
+  if (activePointer !== null) return; /* 이미 다른 손가락으로 쓰는 중이면 두 번째 손가락은 무시 */
   e.preventDefault();
   try { drawCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+  if (e.pointerType !== 'mouse') lockDrawScroll();
   activePointer = e.pointerId;
   activeStroke = { color: drawState.color, width: drawState.width, points: [drawPointFromEvent(e)] };
   drawStrokes(drawState.index).push(activeStroke);
@@ -1247,6 +1309,7 @@ function finishDrawStroke(e){
   if (activePointer !== e.pointerId) return;
   activePointer = null;
   activeStroke = null;
+  unlockDrawScroll();
   renderDrawTabs();
   updateDrawUi();
   redrawDraw();
@@ -1254,7 +1317,7 @@ function finishDrawStroke(e){
 drawCanvas.addEventListener('pointerup', finishDrawStroke);
 drawCanvas.addEventListener('pointercancel', finishDrawStroke);
 drawCanvas.addEventListener('lostpointercapture', function(e){
-  if (activePointer === e.pointerId) { activePointer = null; activeStroke = null; updateDrawUi(); }
+  if (activePointer === e.pointerId) { activePointer = null; activeStroke = null; unlockDrawScroll(); updateDrawUi(); }
 });
 
 drawUndo.addEventListener('click', function(){
@@ -1284,6 +1347,8 @@ drawPraise.addEventListener('click', function(e){ if (e.target === drawPraise) d
 function setView(mode){
   viewMode = mode === 'draw' ? 'draw' : 'sheet';
   var isDraw = viewMode === 'draw';
+  if (!isDraw && activePointer !== null) { activePointer = null; activeStroke = null; }
+  if (!isDraw) unlockDrawScroll();
   document.documentElement.classList.toggle('gom-view-draw', isDraw);
   drawApp.hidden = !isDraw;
   tabSheet.classList.toggle('on', !isDraw);
