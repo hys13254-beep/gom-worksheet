@@ -517,11 +517,11 @@ html.gom-drawing body{padding-right:var(--gom-lock-sbw,0px)}
       <div>
         <span class="tool-label">펜 색</span>
         <div class="swatches" id="drawColors" role="group" aria-label="펜 색상">
-          <button type="button" class="swatch on" data-color="#7A4A1E" style="--c:#7A4A1E" aria-label="곰돌이 갈색" aria-pressed="true" title="곰돌이 갈색"></button>
+          <button type="button" class="swatch" data-color="#7A4A1E" style="--c:#7A4A1E" aria-label="곰돌이 갈색" aria-pressed="false" title="곰돌이 갈색"></button>
           <button type="button" class="swatch" data-color="#E5484D" style="--c:#E5484D" aria-label="빨강" aria-pressed="false" title="빨강"></button>
           <button type="button" class="swatch" data-color="#2F80ED" style="--c:#2F80ED" aria-label="파랑" aria-pressed="false" title="파랑"></button>
           <button type="button" class="swatch" data-color="#2E9E63" style="--c:#2E9E63" aria-label="초록" aria-pressed="false" title="초록"></button>
-          <button type="button" class="swatch" data-color="#2B2B2B" style="--c:#2B2B2B" aria-label="검정" aria-pressed="false" title="검정"></button>
+          <button type="button" class="swatch on" data-color="#2B2B2B" style="--c:#2B2B2B" aria-label="검정" aria-pressed="true" title="검정"></button>
         </div>
       </div>
       <div>
@@ -601,7 +601,7 @@ var viewMode = 'sheet';
 var drawCtx = drawCanvas.getContext('2d');
 /* 글자별 획은 이 세션 메모리에만 보관(저장·전송 없음). 각 획: {color, width, points:[{x,y}]}
    좌표는 캔버스 크기 대비 0..1 비율(창 크기가 바뀌어도 같은 자리). */
-var drawState = { chars: [], index: 0, strokes: {}, color: '#7A4A1E', width: 0.022 };
+var drawState = { chars: [], index: 0, strokes: {}, color: '#2B2B2B', width: 0.022 };
 var activePointer = null, activeStroke = null;
 
 function esc(s){
