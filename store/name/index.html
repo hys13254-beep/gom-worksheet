@@ -98,8 +98,13 @@ button{font-family:inherit}
 .sheet-wrap{position:relative;width:100%;aspect-ratio:210/297}
 .pv-note{margin:12px 2px 0;font-size:11.5px;color:#9A8270;font-weight:700;text-align:right}
 
-/* ── 곰곰학습지 돌아가기 링크 · 스토어 게이트 ──────────────────── */
-.gom-topbar{max-width:1320px;margin:0 auto;padding:14px 20px 0}
+/* ── 곰곰학습지 돌아가기 링크 · 보기 탭 · 스토어 게이트 ─────────── */
+.gom-topbar{width:100%}
+.gom-topbar-inner{max-width:1320px;margin:0 auto;padding:14px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.mode-tabs{display:inline-flex;gap:4px;padding:4px;background:#FFFDF9;border:1.5px solid #EAD7C3;border-radius:999px;box-shadow:0 2px 8px rgba(120,80,40,.06);max-width:100%}
+.mode-tab{border:0;background:transparent;padding:8px 14px;border-radius:999px;font-family:'GomNoto',sans-serif;font-size:13.5px;font-weight:800;color:#7A5A43;cursor:pointer;line-height:1.2;white-space:nowrap}
+.mode-tab.on{background:#C98B5B;color:#fff;box-shadow:0 2px 6px rgba(168,107,63,.3)}
+.mode-tab:focus-visible{outline:3px solid rgba(201,139,91,.45);outline-offset:2px}
 .gom-back{
   display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;
   border:1.5px solid #EAD7C3;background:#FFFDF9;font-family:'GomNoto',sans-serif;
@@ -108,7 +113,7 @@ button{font-family:inherit}
 }
 .gom-back:hover{border-color:#C98B5B;color:#5B3A22}
 .gom-gate{display:none}
-html.gom-gate-on .app,html.gom-gate-on .gom-topbar{display:none !important}
+html.gom-gate-on .app,html.gom-gate-on .gom-topbar,html.gom-gate-on .draw-app{display:none !important}
 html.gom-gate-on .gom-gate{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px 16px}
 .gom-gate-card{
   width:100%;max-width:430px;text-align:center;background:#FFFDF9;border:2px solid #FFCE6B;
@@ -128,20 +133,20 @@ html.gom-gate-on .gom-gate{display:flex;align-items:center;justify-content:cente
 }
 .gom-gate-back:hover{filter:brightness(1.03)}
 
-/* ── 테마 색상 (시트 내부 전용) ───────────────────────────────── */
-.sheets[data-theme="milk"]{
+/* ── 테마 색상 (시트·직접 쓰기 화면 공용) ──────────────────────── */
+.sheets[data-theme="milk"],.draw-app[data-theme="milk"]{
   --bg:#FFF9F0;--card:#FFFDF8;--soft:#F9EAD8;--soft2:#F3DEC7;
   --ink:#6B4A32;--ink-soft:#8A6A52;--accent:#C98B5B;--accent-d:#A0602F;
   --line:#E8CFB8;--line-strong:#D6B28F;--trace:#B07E56;--trace-light:#CFB196;
   --guide:#EDDBC9;--muted:#9A8270;
 }
-.sheets[data-theme="sky"]{
+.sheets[data-theme="sky"],.draw-app[data-theme="sky"]{
   --bg:#F4FAFF;--card:#FCFEFF;--soft:#E1F1FC;--soft2:#CDE7F8;
   --ink:#2D5F87;--ink-soft:#4F7D9F;--accent:#4FA3D8;--accent-d:#1F719F;
   --line:#C6E0F2;--line-strong:#A3CBE6;--trace:#558FB8;--trace-light:#A6C8DE;
   --guide:#D8EAF6;--muted:#7C99AE;
 }
-.sheets[data-theme="mint"]{
+.sheets[data-theme="mint"],.draw-app[data-theme="mint"]{
   --bg:#F3FBF5;--card:#FBFFFC;--soft:#DDF2E7;--soft2:#C8E8D8;
   --ink:#2F6653;--ink-soft:#4E8570;--accent:#58B094;--accent-d:#2A7960;
   --line:#C2E2D1;--line-strong:#9CCDB4;--trace:#5B9E86;--trace-light:#9FC9B6;
@@ -276,13 +281,67 @@ html.gom-gate-on .gom-gate{display:flex;align-items:center;justify-content:cente
 .finish-mascot .mascot-svg{width:17mm;height:18mm}
 .finish-mascot .mini-bubble{font-family:'Jua','GomNoto',sans-serif;font-size:8.5pt;color:var(--accent-d);white-space:nowrap}
 
+/* ── 화면에 직접 따라 쓰기 모드 (✍️) ──────────────────────────── */
+html.gom-view-draw .app{display:none !important}
+.draw-app{max-width:1120px;margin:0 auto;padding:18px 20px 40px}
+.draw-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.draw-head h2{font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:26px;margin:0;color:#5B3A22}
+.draw-head p{margin:4px 0 0;font-size:12.5px;font-weight:700;color:#9A8270;line-height:1.45;word-break:keep-all}
+.draw-name-field{display:flex;flex-direction:column;gap:5px;min-width:min(220px,100%);max-width:260px}
+.draw-name-field label{font-size:12.5px;font-weight:800;color:#7A5A43}
+.draw-name-field .name-input{font-size:21px;padding:8px 12px 9px}
+.draw-name-field .hint{margin:0}
+.draw-stage{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.draw-main{background:#FFFDF9;border:1px solid #EAD7C3;border-radius:24px;padding:14px;box-shadow:0 8px 26px rgba(120,80,40,.08);min-width:0}
+.draw-char-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:2px 0 12px}
+.char-tab{position:relative;min-width:56px;height:52px;padding:0 14px;border-radius:16px;border:1.5px solid #EAD7C3;background:#FFFBF5;font-family:'Jua','GomNoto',sans-serif;font-size:24px;color:#5B3A22;cursor:pointer;line-height:1}
+.char-tab.on{border-color:#C98B5B;background:#FDF0E2;box-shadow:0 0 0 2px rgba(201,139,91,.18)}
+.char-tab .tab-no{display:block;font-family:'GomNoto',sans-serif;font-size:10px;font-weight:800;color:#B79A84;margin-bottom:2px;line-height:1}
+.char-tab.has-ink::after{content:'';position:absolute;right:7px;top:7px;width:8px;height:8px;border-radius:50%;background:#58B094}
+.draw-canvas-wrap{position:relative;width:100%;max-width:520px;aspect-ratio:1/1;margin:0 auto;background:var(--card,#FFFDF8);border:2px solid var(--line,#E8CFB8);border-radius:22px;overflow:hidden;user-select:none;-webkit-user-select:none;touch-action:none}
+.draw-cross-h,.draw-cross-v{position:absolute;pointer-events:none;z-index:1}
+.draw-cross-h{left:0;right:0;top:50%;border-top:.32mm dashed var(--guide,#EDDBC9)}
+.draw-cross-v{top:0;bottom:0;left:50%;border-left:.32mm dashed var(--guide,#EDDBC9)}
+.draw-guide{position:absolute;inset:6.5%;pointer-events:none;z-index:1}
+.draw-guide .glyph{position:absolute;inset:0;display:block}
+.draw-guide .glyph svg{width:100%;height:100%;display:block;overflow:visible}
+.draw-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:crosshair;z-index:2}
+.draw-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.draw-nav-btn{display:inline-flex;align-items:center;gap:6px;padding:11px 16px;border-radius:16px;border:1.5px solid #EAD7C3;background:#FFFDF9;font-family:'GomNoto',sans-serif;font-size:14.5px;font-weight:800;color:#5B3A22;cursor:pointer}
+.draw-nav-btn:disabled{opacity:.4;cursor:default}
+.draw-pos{font-size:13.5px;font-weight:800;color:#7A5A43;white-space:nowrap}
+.draw-tools{background:#FFFDF9;border:1px solid #EAD7C3;border-radius:24px;padding:16px;box-shadow:0 8px 26px rgba(120,80,40,.08);display:flex;flex-direction:column;gap:14px}
+.tool-label{display:block;font-size:12.5px;font-weight:800;color:#7A5A43;margin-bottom:7px}
+.swatches{display:flex;gap:9px;flex-wrap:wrap}
+.swatch{width:38px;height:38px;border-radius:50%;border:2.5px solid #fff;background:var(--c);box-shadow:0 0 0 1.5px #E3CBB4;cursor:pointer;padding:0}
+.swatch.on{box-shadow:0 0 0 2.5px #C98B5B;transform:scale(1.06)}
+.widths{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.width-opt{padding:9px 4px;border-radius:12px;border:1.5px solid #EAD7C3;background:#FFFBF5;font-size:12.5px;font-weight:800;color:#6B4A32;cursor:pointer}
+.width-opt.on{border-color:#C98B5B;background:#FDF0E2;box-shadow:0 0 0 2px rgba(201,139,91,.14)}
+.tool-actions{display:flex;flex-direction:column;gap:8px}
+.tool-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px 12px;border-radius:14px;border:1.5px solid #EAD7C3;background:#FFFDF9;font-family:'GomNoto',sans-serif;font-size:14px;font-weight:800;color:#5B3A22;cursor:pointer}
+.tool-btn:disabled{opacity:.4;cursor:default}
+.tool-btn.primary{border:0;background:#FFB84D;color:#3D2E1E;box-shadow:0 3px 0 #E8930C;font-family:'Jua','GomNoto',sans-serif;font-size:17px;font-weight:400}
+.tool-btn.primary:active{transform:translateY(2px);box-shadow:0 1px 0 #E8930C}
+.draw-praise{position:fixed;inset:0;z-index:30;background:rgba(74,51,36,.32);display:flex;align-items:center;justify-content:center;padding:20px}
+.praise-card{width:100%;max-width:340px;background:#FFFDF9;border:2px solid #FFCE6B;border-radius:28px;padding:24px 20px 20px;text-align:center;box-shadow:0 14px 40px rgba(90,60,30,.25);animation:praise-pop .28s ease-out}
+@keyframes praise-pop{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+.praise-mascot svg{width:86px;height:92px;display:block;margin:0 auto 4px}
+.praise-title{display:block;font-family:'Jua','GomNoto',sans-serif;font-weight:400;font-size:28px;color:#5B3A22}
+.praise-msg{margin:6px 0 16px;font-size:14.5px;font-weight:800;color:#8A6B52;line-height:1.5}
+.praise-btn{display:block;width:100%;padding:13px 16px;border:0;border-radius:16px;background:#FFB84D;color:#3D2E1E;font-family:'Jua','GomNoto',sans-serif;font-size:18px;cursor:pointer;box-shadow:0 3px 0 #E8930C}
+
 /* ── 반응형 ─────────────────────────────────────────────────── */
 @media (max-width:1060px){
   .app{grid-template-columns:minmax(0,1fr);max-width:760px;padding:14px;gap:14px}
   .panel{position:static;max-height:none;overflow:visible}
   .sheets{grid-template-columns:minmax(0,1fr)}
   .pv-note{text-align:left}
-  .gom-topbar{padding:12px 14px 0}
+  .gom-topbar-inner{padding:12px 14px 0}
+}
+@media (max-width:900px){
+  .draw-stage{grid-template-columns:minmax(0,1fr)}
+  .draw-app{padding:14px 14px 34px}
 }
 @media (max-width:420px){
   .app{padding:10px;gap:10px}
@@ -291,13 +350,20 @@ html.gom-gate-on .gom-gate{display:flex;align-items:center;justify-content:cente
   .name-input{font-size:22px}
   .theme-opt{font-size:10.5px}
   .pv-head h2{font-size:18px}
+  .draw-app{padding:10px 10px 30px}
+  .draw-head h2{font-size:22px}
+  .draw-main{padding:10px;border-radius:18px}
+  .draw-tools{padding:13px 12px;border-radius:18px}
+  .mode-tab{padding:8px 11px;font-size:12.5px}
+  .char-tab{min-width:50px;height:48px;font-size:22px}
 }
 
 /* ── 인쇄 (A4 세로 4장) ──────────────────────────────────────── */
 @page{size:A4 portrait;margin:0}
 @media print{
   html,body{margin:0 !important;padding:0 !important;background:#fff !important;min-height:0 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .panel,.pv-head,.pv-note,.no-print{display:none !important}
+  .panel,.pv-head,.pv-note,.no-print,.draw-app,.mode-tabs{display:none !important}
+  html.gom-view-draw .app{display:block !important}
   .app{display:block !important;max-width:none !important;margin:0 !important;padding:0 !important;gap:0 !important}
   .preview{margin:0 !important;padding:0 !important;max-width:none !important}
   .sheets{display:block !important;margin:0 !important;padding:0 !important;gap:0 !important}
@@ -336,7 +402,13 @@ html.gom-gate-on .gom-gate{display:flex;align-items:center;justify-content:cente
 </head>
 <body>
 <div class="gom-topbar no-print">
-  <a class="gom-back" href="../">← 곰곰학습지로 돌아가기</a>
+  <div class="gom-topbar-inner">
+    <a class="gom-back" href="../">← 곰곰학습지로 돌아가기</a>
+    <div class="mode-tabs" role="tablist" aria-label="보기 방식">
+      <button type="button" class="mode-tab on" id="tabSheet" role="tab" aria-selected="true" aria-controls="sheets">🖨️ A4 인쇄용 시트</button>
+      <button type="button" class="mode-tab" id="tabDraw" role="tab" aria-selected="false" aria-controls="drawApp">✍️ 화면에 직접 쓰기</button>
+    </div>
+  </div>
 </div>
 
 <div class="gom-gate no-print" id="gomGate" role="dialog" aria-labelledby="gomGateTitle">
@@ -409,6 +481,69 @@ html.gom-gate-on .gom-gate{display:flex;align-items:center;justify-content:cente
   </main>
 </div>
 
+<section class="draw-app no-print" id="drawApp" data-theme="milk" aria-label="화면에 직접 따라 쓰기" hidden>
+  <div class="draw-head">
+    <div>
+      <h2>✍️ 화면에 직접 따라 쓰기</h2>
+      <p>손가락이나 펜으로 점선 글자 위에 아이 이름을 써 보세요. 쓴 글씨는 이 화면에서만 보여요.</p>
+    </div>
+    <div class="draw-name-field">
+      <label for="drawNameInput">아이 이름</label>
+      <input id="drawNameInput" class="name-input" type="text" value="홍길동" placeholder="예: 홍길동" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="drawNameHint">
+      <p class="hint" id="drawNameHint" aria-live="polite">3글자 · 이름을 바꾸면 미리보기가 바로 바뀌어요</p>
+    </div>
+  </div>
+  <div class="draw-stage">
+    <div class="draw-main">
+      <div class="draw-char-tabs" id="drawCharTabs" role="tablist" aria-label="글자 고르기"></div>
+      <div class="draw-canvas-wrap" id="drawCanvasWrap">
+        <i class="draw-cross-h"></i><i class="draw-cross-v"></i>
+        <div class="draw-guide" id="drawGuide"></div>
+        <canvas id="drawCanvas" class="draw-canvas" aria-label="이름 따라쓰기 캔버스"></canvas>
+      </div>
+      <div class="draw-nav">
+        <button type="button" class="draw-nav-btn" id="drawPrev">← 이전 글자</button>
+        <span class="draw-pos" id="drawPos">1 / 3 · 홍</span>
+        <button type="button" class="draw-nav-btn" id="drawNext">다음 글자 →</button>
+      </div>
+    </div>
+    <aside class="draw-tools" aria-label="쓰기 도구">
+      <div>
+        <span class="tool-label">펜 색</span>
+        <div class="swatches" id="drawColors" role="group" aria-label="펜 색상">
+          <button type="button" class="swatch on" data-color="#7A4A1E" style="--c:#7A4A1E" aria-label="곰돌이 갈색" aria-pressed="true" title="곰돌이 갈색"></button>
+          <button type="button" class="swatch" data-color="#E5484D" style="--c:#E5484D" aria-label="빨강" aria-pressed="false" title="빨강"></button>
+          <button type="button" class="swatch" data-color="#2F80ED" style="--c:#2F80ED" aria-label="파랑" aria-pressed="false" title="파랑"></button>
+          <button type="button" class="swatch" data-color="#2E9E63" style="--c:#2E9E63" aria-label="초록" aria-pressed="false" title="초록"></button>
+          <button type="button" class="swatch" data-color="#2B2B2B" style="--c:#2B2B2B" aria-label="검정" aria-pressed="false" title="검정"></button>
+        </div>
+      </div>
+      <div>
+        <span class="tool-label">펜 굵기</span>
+        <div class="widths" id="drawWidths" role="group" aria-label="펜 굵기">
+          <button type="button" class="width-opt" data-width="0.013" aria-pressed="false">가늘게</button>
+          <button type="button" class="width-opt on" data-width="0.022" aria-pressed="true">보통</button>
+          <button type="button" class="width-opt" data-width="0.034" aria-pressed="false">굵게</button>
+        </div>
+      </div>
+      <div class="tool-actions">
+        <button type="button" class="tool-btn" id="drawUndo">↩︎ 한 획 되돌리기</button>
+        <button type="button" class="tool-btn" id="drawClearChar">🧽 이 글자 지우기</button>
+        <button type="button" class="tool-btn" id="drawClearAll">🗑️ 모든 글자 지우기</button>
+        <button type="button" class="tool-btn primary" id="drawDone">다 썼어요! 🎉</button>
+      </div>
+    </aside>
+  </div>
+  <div class="draw-praise" id="drawPraise" hidden role="dialog" aria-modal="true" aria-labelledby="praiseTitle">
+    <div class="praise-card">
+      <div class="praise-mascot" id="praiseMascot" aria-hidden="true"></div>
+      <b class="praise-title" id="praiseTitle">다 썼어요! 🎉</b>
+      <p class="praise-msg" id="praiseMsg">홍길동, 정말 잘 썼어요!</p>
+      <button type="button" class="praise-btn" id="praiseClose">또 쓸래요</button>
+    </div>
+  </div>
+</section>
+
 <script>
 (function(){
 'use strict';
@@ -447,6 +582,21 @@ var $ = function(id){ return document.getElementById(id); };
 var sheetsEl = $('sheets'), sheet1 = $('sheet1'), sheet2 = $('sheet2'), sheet3 = $('sheet3'), sheet4 = $('sheet4');
 var nameInput = $('nameInput'), nameHint = $('nameHint');
 var pvMeta = $('pvMeta');
+
+/* ── 화면에 직접 따라 쓰기 모드(✍️) 상태 ─────────────────────── */
+var drawApp = $('drawApp'), drawNameInput = $('drawNameInput'), drawNameHint = $('drawNameHint');
+var drawCharTabs = $('drawCharTabs'), drawGuide = $('drawGuide'), drawCanvas = $('drawCanvas');
+var drawPos = $('drawPos'), drawPrev = $('drawPrev'), drawNext = $('drawNext');
+var drawUndo = $('drawUndo'), drawClearChar = $('drawClearChar'), drawClearAll = $('drawClearAll'), drawDone = $('drawDone');
+var drawPraise = $('drawPraise'), praiseMascot = $('praiseMascot'), praiseMsg = $('praiseMsg'), praiseClose = $('praiseClose');
+var tabSheet = $('tabSheet'), tabDraw = $('tabDraw');
+
+var viewMode = 'sheet';
+var drawCtx = drawCanvas.getContext('2d');
+/* 글자별 획은 이 세션 메모리에만 보관(저장·전송 없음). 각 획: {color, width, points:[{x,y}]}
+   좌표는 캔버스 크기 대비 0..1 비율(창 크기가 바뀌어도 같은 자리). */
+var drawState = { chars: [], index: 0, strokes: {}, color: '#7A4A1E', width: 0.022 };
+var activePointer = null, activeStroke = null;
 
 function esc(s){
   return String(s).replace(/[&<>"']/g, function(ch){
@@ -881,11 +1031,17 @@ function fitSheets(){
 }
 
 var composing = false;
-function onName(raw, isComposing){
+function setHintText(msg, warn) {
+  [nameHint, drawNameHint].forEach(function(el){
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.toggle('warn', !!warn);
+  });
+}
+function onName(raw, isComposing, source){
   var valid = Array.from(raw).filter(function(ch){ return NAME_CHAR.test(ch); }).join('');
   if (!valid) {
-    nameHint.textContent = raw.trim() ? '한글과 영문만 넣을 수 있어요.' : '이름을 한 글자 이상 입력해 주세요.';
-    nameHint.classList.add('warn');
+    setHintText(raw.trim() ? '한글과 영문만 넣을 수 있어요.' : '이름을 한 글자 이상 입력해 주세요.', true);
     return;
   }
   var validChars = Array.from(valid);
@@ -893,17 +1049,31 @@ function onName(raw, isComposing){
   var warn = false, msg = sliced.length + '글자 · 이름을 바꾸면 미리보기가 바로 바뀌어요';
   if (validChars.length > 5) { warn = true; msg = '이름은 5글자까지 가장 예쁘게 나와요. 앞 5글자로 만들어 드릴게요.'; }
   else if (valid !== raw.replace(/\s/g, '')) { warn = true; msg = '띄어쓰기와 기호는 넣지 않았어요.'; }
-  nameHint.textContent = msg;
-  nameHint.classList.toggle('warn', warn);
-  if (!isComposing && nameInput.value !== sliced) nameInput.value = sliced;
-  if (sliced !== state.name) { state.name = sliced; render(); }
+  setHintText(msg, warn);
+  if (!isComposing) {
+    if (nameInput.value !== sliced) nameInput.value = sliced;
+    if (drawNameInput && drawNameInput.value !== sliced) drawNameInput.value = sliced;
+  }
+  if (sliced !== state.name) {
+    state.name = sliced;
+    render();
+    // 이름을 바꾸면 직접 쓰기 화면은 새 이름의 첫 글자부터, 쓴 글씨는 초기화.
+    drawState.index = 0;
+    drawState.strokes = {};
+    renderDrawAll();
+  }
 }
-nameInput.addEventListener('compositionstart', function(){ composing = true; });
-nameInput.addEventListener('compositionend', function(){ composing = false; onName(nameInput.value, false); });
-nameInput.addEventListener('input', function(e){
-  if (composing || e.isComposing) return;
-  onName(nameInput.value, false);
-});
+function bindNameInput(input){
+  if (!input) return;
+  input.addEventListener('compositionstart', function(){ composing = true; });
+  input.addEventListener('compositionend', function(){ composing = false; onName(input.value, false, input); });
+  input.addEventListener('input', function(e){
+    if (composing || e.isComposing) return;
+    onName(input.value, false, input);
+  });
+}
+bindNameInput(nameInput);
+bindNameInput(drawNameInput);
 
 document.querySelectorAll('.theme-opt').forEach(function(btn){
   btn.addEventListener('click', function(){
@@ -914,8 +1084,223 @@ document.querySelectorAll('.theme-opt').forEach(function(btn){
       b.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
     render();
+    renderDrawAll();
   });
 });
+
+/* ── 화면에 직접 따라 쓰기 모드 ─────────────────────────────────── */
+function drawStrokes(idx){
+  if (!drawState.strokes[idx]) drawState.strokes[idx] = [];
+  return drawState.strokes[idx];
+}
+function hasAnyInk(){
+  for (var k in drawState.strokes) {
+    if (drawState.strokes[k] && drawState.strokes[k].length) return true;
+  }
+  return false;
+}
+function renderDrawTabs(){
+  var html = '';
+  drawState.chars.forEach(function(ch, i){
+    var on = i === drawState.index;
+    var ink = drawState.strokes[i] && drawState.strokes[i].length > 0;
+    html += '<button type="button" class="char-tab' + (on ? ' on' : '') + (ink ? ' has-ink' : '') + '" data-idx="' + i + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" aria-label="' + (i + 1) + '번째 글자 ' + esc(ch) + '"><span class="tab-no">' + (i + 1) + '</span>' + esc(ch) + '</button>';
+  });
+  drawCharTabs.innerHTML = html;
+}
+function renderDrawGuide(){
+  var ch = drawState.chars[drawState.index] || '';
+  drawGuide.innerHTML = '<div class="glyph">' + glyphSVG(ch, 'trace') + '</div>';
+}
+function updateDrawUi(){
+  var n = drawState.chars.length, i = drawState.index;
+  var ch = drawState.chars[i] || '';
+  drawPos.textContent = (i + 1) + ' / ' + n + ' · ' + ch;
+  drawPrev.disabled = i <= 0;
+  drawNext.disabled = i >= n - 1;
+  var cur = drawStrokes(i).length;
+  drawUndo.disabled = cur === 0;
+  drawClearChar.disabled = cur === 0;
+  drawClearAll.disabled = !hasAnyInk();
+  drawCanvas.setAttribute('data-char', ch);
+  drawCanvas.setAttribute('data-strokes', String(cur));
+}
+function redrawDraw(){
+  var w = drawCanvas.width, h = drawCanvas.height;
+  if (!w || !h) return;
+  drawCtx.clearRect(0, 0, w, h);
+  var strokes = drawStrokes(drawState.index);
+  for (var i = 0; i < strokes.length; i++) drawStrokeOnCanvas(strokes[i], w, h);
+}
+function drawStrokeOnCanvas(st, w, h){
+  if (!st.points.length) return;
+  drawCtx.save();
+  drawCtx.strokeStyle = st.color;
+  drawCtx.fillStyle = st.color;
+  drawCtx.lineJoin = 'round';
+  drawCtx.lineCap = 'round';
+  drawCtx.lineWidth = Math.max(1.2, st.width * w);
+  if (st.points.length === 1) {
+    drawCtx.beginPath();
+    drawCtx.arc(st.points[0].x * w, st.points[0].y * h, drawCtx.lineWidth / 2, 0, Math.PI * 2);
+    drawCtx.fill();
+  } else {
+    drawCtx.beginPath();
+    drawCtx.moveTo(st.points[0].x * w, st.points[0].y * h);
+    for (var k = 1; k < st.points.length; k++) drawCtx.lineTo(st.points[k].x * w, st.points[k].y * h);
+    drawCtx.stroke();
+  }
+  drawCtx.restore();
+}
+function resizeDrawCanvas(){
+  if (viewMode !== 'draw') return;
+  var rect = drawCanvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  var dpr = Math.min(window.devicePixelRatio || 1, 3);
+  var w = Math.round(rect.width * dpr), h = Math.round(rect.height * dpr);
+  if (drawCanvas.width !== w || drawCanvas.height !== h) {
+    drawCanvas.width = w;
+    drawCanvas.height = h;
+  }
+  redrawDraw();
+}
+function renderDrawAll(){
+  if (!drawApp) return;
+  drawApp.setAttribute('data-theme', state.theme);
+  renderDrawTabs();
+  renderDrawGuide();
+  updateDrawUi();
+  resizeDrawCanvas();
+}
+function resetDrawing(){
+  drawState.chars = Array.from(state.name || '');
+  if (!drawState.chars.length) drawState.chars = ['홍'];
+  drawState.index = 0;
+  drawState.strokes = {};
+  renderDrawAll();
+}
+function setDrawIndex(i){
+  if (isNaN(i)) return;
+  i = Math.max(0, Math.min(drawState.chars.length - 1, i));
+  if (i === drawState.index) return;
+  drawState.index = i;
+  renderDrawTabs();
+  renderDrawGuide();
+  updateDrawUi();
+  redrawDraw();
+}
+drawCharTabs.addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('.char-tab') : null;
+  if (!b) return;
+  setDrawIndex(parseInt(b.getAttribute('data-idx'), 10));
+});
+drawPrev.addEventListener('click', function(){ setDrawIndex(drawState.index - 1); });
+drawNext.addEventListener('click', function(){ setDrawIndex(drawState.index + 1); });
+
+document.querySelectorAll('#drawColors .swatch').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    drawState.color = btn.getAttribute('data-color');
+    document.querySelectorAll('#drawColors .swatch').forEach(function(b){
+      var on = b === btn;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+});
+document.querySelectorAll('#drawWidths .width-opt').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    drawState.width = parseFloat(btn.getAttribute('data-width')) || 0.022;
+    document.querySelectorAll('#drawWidths .width-opt').forEach(function(b){
+      var on = b === btn;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+  });
+});
+
+function drawPointFromEvent(e){
+  var r = drawCanvas.getBoundingClientRect();
+  return { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height };
+}
+drawCanvas.addEventListener('pointerdown', function(e){
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  e.preventDefault();
+  try { drawCanvas.setPointerCapture(e.pointerId); } catch (_) {}
+  activePointer = e.pointerId;
+  activeStroke = { color: drawState.color, width: drawState.width, points: [drawPointFromEvent(e)] };
+  drawStrokes(drawState.index).push(activeStroke);
+  renderDrawTabs();
+  updateDrawUi();
+  redrawDraw();
+});
+drawCanvas.addEventListener('pointermove', function(e){
+  if (activePointer !== e.pointerId || !activeStroke) return;
+  e.preventDefault();
+  var evs = null;
+  try { evs = e.getCoalescedEvents ? e.getCoalescedEvents() : null; } catch (_) { evs = null; }
+  if (evs && evs.length) {
+    for (var i = 0; i < evs.length; i++) activeStroke.points.push(drawPointFromEvent(evs[i]));
+  } else {
+    activeStroke.points.push(drawPointFromEvent(e));
+  }
+  redrawDraw();
+});
+function finishDrawStroke(e){
+  if (activePointer !== e.pointerId) return;
+  activePointer = null;
+  activeStroke = null;
+  renderDrawTabs();
+  updateDrawUi();
+  redrawDraw();
+}
+drawCanvas.addEventListener('pointerup', finishDrawStroke);
+drawCanvas.addEventListener('pointercancel', finishDrawStroke);
+drawCanvas.addEventListener('lostpointercapture', function(e){
+  if (activePointer === e.pointerId) { activePointer = null; activeStroke = null; updateDrawUi(); }
+});
+
+drawUndo.addEventListener('click', function(){
+  var s = drawStrokes(drawState.index);
+  if (!s.length) return;
+  s.pop();
+  renderDrawTabs(); updateDrawUi(); redrawDraw();
+});
+drawClearChar.addEventListener('click', function(){
+  var s = drawStrokes(drawState.index);
+  if (!s.length) return;
+  s.length = 0;
+  renderDrawTabs(); updateDrawUi(); redrawDraw();
+});
+drawClearAll.addEventListener('click', function(){
+  drawState.strokes = {};
+  renderDrawTabs(); updateDrawUi(); redrawDraw();
+});
+drawDone.addEventListener('click', function(){
+  praiseMsg.textContent = state.name + ', 정말 잘 썼어요!';
+  drawPraise.hidden = false;
+  try { praiseClose.focus(); } catch (_) {}
+});
+praiseClose.addEventListener('click', function(){ drawPraise.hidden = true; });
+drawPraise.addEventListener('click', function(e){ if (e.target === drawPraise) drawPraise.hidden = true; });
+
+function setView(mode){
+  viewMode = mode === 'draw' ? 'draw' : 'sheet';
+  var isDraw = viewMode === 'draw';
+  document.documentElement.classList.toggle('gom-view-draw', isDraw);
+  drawApp.hidden = !isDraw;
+  tabSheet.classList.toggle('on', !isDraw);
+  tabSheet.setAttribute('aria-selected', isDraw ? 'false' : 'true');
+  tabDraw.classList.toggle('on', isDraw);
+  tabDraw.setAttribute('aria-selected', isDraw ? 'true' : 'false');
+  if (isDraw) {
+    resizeDrawCanvas();
+    redrawDraw();
+  } else {
+    fitSheets();
+  }
+}
+tabSheet.addEventListener('click', function(){ setView('sheet'); });
+tabDraw.addEventListener('click', function(){ setView('draw'); });
 
 $('printBtn').addEventListener('click', function(){
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
@@ -924,10 +1309,19 @@ $('printBtn').addEventListener('click', function(){
 
 /* ── 시작 ─────────────────────────────────────────────────────── */
 $('brandBear').innerHTML = mascotSVG('idle', '');
+praiseMascot.innerHTML = mascotSVG('joy', '');
 render();
 fitSheets();
-if (window.ResizeObserver) new ResizeObserver(fitSheets).observe(sheetsEl);
-window.addEventListener('resize', fitSheets);
+resetDrawing();
+if (window.ResizeObserver) {
+  var ro = new ResizeObserver(function(){
+    fitSheets();
+    if (viewMode === 'draw') resizeDrawCanvas();
+  });
+  ro.observe(sheetsEl);
+  ro.observe($('drawCanvasWrap'));
+}
+window.addEventListener('resize', function(){ fitSheets(); resizeDrawCanvas(); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitSheets(); });
 window.addEventListener('beforeprint', fitSheets);
 })();
