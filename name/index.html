@@ -1058,9 +1058,7 @@ function onName(raw, isComposing, source){
     state.name = sliced;
     render();
     // 이름을 바꾸면 직접 쓰기 화면은 새 이름의 첫 글자부터, 쓴 글씨는 초기화.
-    drawState.index = 0;
-    drawState.strokes = {};
-    renderDrawAll();
+    resetDrawing();
   }
 }
 function bindNameInput(input){
