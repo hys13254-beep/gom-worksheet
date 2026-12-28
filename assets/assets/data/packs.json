@@ -3650,102 +3650,6 @@
             }
           }
         ]
-      },
-      {
-        "sheetId": "s204",
-        "title": "그림 테두리 운필 — 나무·나비·꽃·구름",
-        "estMinutes": 5,
-        "ageFrom": 3,
-        "level": 2,
-        "order": 2,
-        "page": {
-          "width": 1240,
-          "height": 1754,
-          "background": "#FFFDF8"
-        },
-        "footer": "빨간 점에서 시작해 화살표를 따라 초록 별까지 천천히 그어 보세요.",
-        "items": [
-          {
-            "type": "section",
-            "id": "sec1",
-            "x": 72,
-            "y": 326,
-            "color": "#33291F",
-            "bar": "#D9612B",
-            "prompt": {
-              "text": "1. 그림 테두리를 따라 그어요",
-              "voice": null
-            }
-          },
-          {
-            "type": "trace",
-            "id": "o1",
-            "no": 1,
-            "label": "나무",
-            "shape": "outline",
-            "figure": "tree",
-            "x": 72,
-            "y": 372,
-            "w": 530,
-            "h": 600,
-            "track": 56,
-            "prompt": {
-              "text": "나무 테두리를 빨간 점에서 시작해 초록 별까지 따라 그어요.",
-              "voice": null
-            }
-          },
-          {
-            "type": "trace",
-            "id": "o2",
-            "no": 2,
-            "label": "나비",
-            "shape": "outline",
-            "figure": "butterfly",
-            "x": 638,
-            "y": 372,
-            "w": 530,
-            "h": 600,
-            "track": 56,
-            "prompt": {
-              "text": "나비 테두리를 빨간 점에서 시작해 초록 별까지 따라 그어요.",
-              "voice": null
-            }
-          },
-          {
-            "type": "trace",
-            "id": "o3",
-            "no": 3,
-            "label": "꽃",
-            "shape": "outline",
-            "figure": "flower",
-            "x": 72,
-            "y": 996,
-            "w": 530,
-            "h": 600,
-            "track": 56,
-            "prompt": {
-              "text": "꽃 테두리를 빨간 점에서 시작해 초록 별까지 따라 그어요.",
-              "voice": null
-            }
-          },
-          {
-            "type": "trace",
-            "id": "o4",
-            "no": 4,
-            "label": "구름",
-            "shape": "outline",
-            "figure": "cloud",
-            "x": 638,
-            "y": 996,
-            "w": 530,
-            "h": 600,
-            "track": 56,
-            "prompt": {
-              "text": "구름 테두리를 빨간 점에서 시작해 초록 별까지 따라 그어요.",
-              "voice": null
-            }
-          }
-        ]
       }
     ]
   },
@@ -16997,7 +16901,7 @@
         "sheetId": "s1101",
         "title": "탈것 한글·영어 쓰기",
         "estMinutes": 6,
-        "ageFrom": 5,
+        "ageFrom": 7,
         "level": 1,
         "order": 1,
         "page": {
@@ -17011,7 +16915,7 @@
             "type": "section",
             "id": "sec1",
             "x": 72,
-            "y": 326,
+            "y": 300,
             "color": "#33291F",
             "bar": "#D9612B",
             "prompt": {
@@ -17024,9 +16928,9 @@
             "id": "w1",
             "no": 1,
             "x": 72,
-            "y": 372,
-            "w": 1096,
-            "h": 306,
+            "y": 344,
+            "w": 520,
+            "h": 648,
             "figure": "bike",
             "ko": "자전거",
             "en": "bike",
@@ -17039,10 +16943,10 @@
             "type": "wordTrace",
             "id": "w2",
             "no": 2,
-            "x": 72,
-            "y": 694,
-            "w": 1096,
-            "h": 306,
+            "x": 648,
+            "y": 344,
+            "w": 520,
+            "h": 648,
             "figure": "car",
             "ko": "자동차",
             "en": "car",
@@ -17056,9 +16960,9 @@
             "id": "w3",
             "no": 3,
             "x": 72,
-            "y": 1016,
-            "w": 1096,
-            "h": 306,
+            "y": 1008,
+            "w": 520,
+            "h": 648,
             "figure": "airplane",
             "ko": "비행기",
             "en": "airplane",
@@ -17071,10 +16975,10 @@
             "type": "wordTrace",
             "id": "w4",
             "no": 4,
-            "x": 72,
-            "y": 1338,
-            "w": 1096,
-            "h": 306,
+            "x": 648,
+            "y": 1008,
+            "w": 520,
+            "h": 648,
             "figure": "train",
             "ko": "기차",
             "en": "train",
@@ -17083,7 +16987,8 @@
               "voice": null
             }
           }
-        ]
+        ],
+        "ageLabel": "유아 7세"
       },
       {
         "sheetId": "s1102",
@@ -17103,7 +17008,7 @@
             "type": "section",
             "id": "sec1",
             "x": 72,
-            "y": 326,
+            "y": 300,
             "color": "#33291F",
             "bar": "#D9612B",
             "prompt": {
@@ -17116,9 +17021,9 @@
             "id": "w1",
             "no": 1,
             "x": 72,
-            "y": 372,
-            "w": 1096,
-            "h": 306,
+            "y": 344,
+            "w": 520,
+            "h": 648,
             "figure": "dog",
             "ko": "강아지",
             "en": "dog",
@@ -17131,10 +17036,10 @@
             "type": "wordTrace",
             "id": "w2",
             "no": 2,
-            "x": 72,
-            "y": 694,
-            "w": 1096,
-            "h": 306,
+            "x": 648,
+            "y": 344,
+            "w": 520,
+            "h": 648,
             "figure": "cat",
             "ko": "고양이",
             "en": "cat",
@@ -17148,9 +17053,9 @@
             "id": "w3",
             "no": 3,
             "x": 72,
-            "y": 1016,
-            "w": 1096,
-            "h": 306,
+            "y": 1008,
+            "w": 520,
+            "h": 648,
             "figure": "rabbit",
             "ko": "토끼",
             "en": "rabbit",
@@ -17163,10 +17068,10 @@
             "type": "wordTrace",
             "id": "w4",
             "no": 4,
-            "x": 72,
-            "y": 1338,
-            "w": 1096,
-            "h": 306,
+            "x": 648,
+            "y": 1008,
+            "w": 520,
+            "h": 648,
             "figure": "lion",
             "ko": "사자",
             "en": "lion",
