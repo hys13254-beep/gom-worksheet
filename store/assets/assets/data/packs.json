@@ -10,32 +10,32 @@
     "access": "paid",
     "intro": true,
     "theme": {
-      "page": "#FFFDF6",
-      "border": "#FFE2A8",
-      "badgeBg": "#FFF1D6",
-      "badgeBorder": "#FFD98A",
-      "badgeText": "#A16207",
-      "title": "#3D2E1E",
-      "muted": "#A39680",
-      "line": "#D9CEBD",
-      "section": "#8A6A3B",
-      "sectionBar": "#FFB84D",
-      "numBg": "#FFF6E3",
-      "numBorder": "#F3CF86",
-      "numText": "#B0730F",
-      "guide": "#C9C0AF",
-      "start": "#FFB84D",
-      "startStroke": "#E8930C",
-      "star": "#FFD43B",
-      "starStroke": "#F0A500",
+      "page": "#FFFDF8",
+      "border": "#EFE7D8",
+      "badgeBg": "#FFFFFF",
+      "badgeBorder": "#E3DACA",
+      "badgeText": "#8C8172",
+      "title": "#33291F",
+      "muted": "#8C8172",
+      "line": "#D9CFBD",
+      "section": "#33291F",
+      "sectionBar": "#D9612B",
+      "numBg": "#FFFFFF",
+      "numBorder": "#D9612B",
+      "numText": "#C9541F",
+      "guide": "#C6BBA7",
+      "start": "#E5484D",
+      "startStroke": "#B83A33",
+      "star": "#2E9E6B",
+      "starStroke": "#1E7A50",
       "boxFill": "#FFFFFF",
-      "boxStroke": "#C9D8EA",
-      "grid": "#E6EEF8",
-      "glyph": "#8795A6",
+      "boxStroke": "#DDD3C0",
+      "grid": "#E9E1D1",
+      "glyph": "#9C9080",
       "cardFill": "#FFFFFF",
-      "cardStroke": "#D9E6FB",
-      "answerFill": "#F5F9FF",
-      "answerStroke": "#8FB3F7"
+      "cardStroke": "#E3DACA",
+      "answerFill": "#FFFDF7",
+      "answerStroke": "#D9A24A"
     },
     "sheets": [
       {
@@ -48,7 +48,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 천천히, 바르게 그어 보세요.",
         "items": [
@@ -216,7 +216,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 천천히, 바르게 써 보세요.",
         "items": [
@@ -784,7 +784,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 천천히, 바르게 써 보세요.",
         "items": [
@@ -1302,7 +1302,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 천천히, 바르게 써 보세요.",
         "items": [
@@ -1855,32 +1855,32 @@
     "access": "paid",
     "intro": true,
     "theme": {
-      "page": "#F7FAFF",
-      "border": "#D6E4FF",
-      "badgeBg": "#E8F1FF",
-      "badgeBorder": "#B9D2FF",
-      "badgeText": "#2F5FD0",
-      "title": "#1F3A68",
-      "muted": "#8DA0BE",
-      "line": "#D3E0F5",
-      "section": "#3D5A99",
-      "sectionBar": "#4C7DF0",
-      "numBg": "#4C7DF0",
-      "numBorder": "#4C7DF0",
-      "numText": "#FFFFFF",
-      "guide": "#B9C9DF",
-      "start": "#4C7DF0",
-      "startStroke": "#2F5FD0",
-      "star": "#FFD43B",
-      "starStroke": "#F0A500",
+      "page": "#FFFDF8",
+      "border": "#EFE7D8",
+      "badgeBg": "#FFFFFF",
+      "badgeBorder": "#E3DACA",
+      "badgeText": "#8C8172",
+      "title": "#33291F",
+      "muted": "#8C8172",
+      "line": "#D9CFBD",
+      "section": "#33291F",
+      "sectionBar": "#D9612B",
+      "numBg": "#FFFFFF",
+      "numBorder": "#D9612B",
+      "numText": "#C9541F",
+      "guide": "#C6BBA7",
+      "start": "#E5484D",
+      "startStroke": "#B83A33",
+      "star": "#2E9E6B",
+      "starStroke": "#1E7A50",
       "boxFill": "#FFFFFF",
-      "boxStroke": "#D9E6FB",
-      "grid": "#E6EEF8",
-      "glyph": "#8795A6",
+      "boxStroke": "#DDD3C0",
+      "grid": "#E9E1D1",
+      "glyph": "#9C9080",
       "cardFill": "#FFFFFF",
-      "cardStroke": "#D9E6FB",
-      "answerFill": "#F5F9FF",
-      "answerStroke": "#8FB3F7"
+      "cardStroke": "#E3DACA",
+      "answerFill": "#FFFDF7",
+      "answerStroke": "#D9A24A"
     },
     "sheets": [
       {
@@ -1893,7 +1893,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#F7FAFF"
+          "background": "#FFFDF8"
         },
         "footer": "몽이 친구를 세어 보고 숫자를 누른 다음 답 칸에 써 보세요.",
         "items": [
@@ -2169,7 +2169,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#F7FAFF"
+          "background": "#FFFDF8"
         },
         "footer": "집으로 간 친구를 빼고 숫자를 누른 다음 답 칸에 써 보세요.",
         "items": [
@@ -2437,7 +2437,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#F7FAFF"
+          "background": "#FFFDF8"
         },
         "footer": "다 풀었으면 아래 '다 했어요' 버튼을 눌러요!",
         "items": [
@@ -2598,7 +2598,7 @@
   {
     "schemaVersion": 4,
     "packId": "ko-play-02",
-    "version": 1,
+    "version": 2,
     "title": "유아 운필·도형 놀이",
     "ageBand": "유아 4~7세",
     "subject": "운필·놀이",
@@ -2606,32 +2606,32 @@
     "access": "paid",
     "intro": false,
     "theme": {
-      "page": "#FFFDF6",
-      "border": "#FFE2A8",
-      "badgeBg": "#FFF1D6",
-      "badgeBorder": "#FFD98A",
-      "badgeText": "#A16207",
-      "title": "#3D2E1E",
-      "muted": "#A39680",
-      "line": "#D9CEBD",
-      "section": "#8A6A3B",
-      "sectionBar": "#FFB84D",
-      "numBg": "#FFF6E3",
-      "numBorder": "#F3CF86",
-      "numText": "#B0730F",
-      "guide": "#C9C0AF",
-      "start": "#FFB84D",
-      "startStroke": "#E8930C",
-      "star": "#FFD43B",
-      "starStroke": "#F0A500",
+      "page": "#FFFDF8",
+      "border": "#EFE7D8",
+      "badgeBg": "#FFFFFF",
+      "badgeBorder": "#E3DACA",
+      "badgeText": "#8C8172",
+      "title": "#33291F",
+      "muted": "#8C8172",
+      "line": "#D9CFBD",
+      "section": "#33291F",
+      "sectionBar": "#D9612B",
+      "numBg": "#FFFFFF",
+      "numBorder": "#D9612B",
+      "numText": "#C9541F",
+      "guide": "#C6BBA7",
+      "start": "#E5484D",
+      "startStroke": "#B83A33",
+      "star": "#2E9E6B",
+      "starStroke": "#1E7A50",
       "boxFill": "#FFFFFF",
-      "boxStroke": "#C9D8EA",
-      "grid": "#E6EEF8",
-      "glyph": "#8795A6",
+      "boxStroke": "#DDD3C0",
+      "grid": "#E9E1D1",
+      "glyph": "#9C9080",
       "cardFill": "#FFFFFF",
-      "cardStroke": "#D9E6FB",
-      "answerFill": "#F5F9FF",
-      "answerStroke": "#8FB3F7"
+      "cardStroke": "#E3DACA",
+      "answerFill": "#FFFDF7",
+      "answerStroke": "#D9A24A"
     },
     "sheets": [
       {
@@ -2644,7 +2644,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 구불구불, 부드럽게 그어 보세요.",
         "items": [
@@ -2816,7 +2816,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 천천히, 바르게 그려 보세요.",
         "items": [
@@ -3428,7 +3428,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 미로 속 길을 찾아 꿀단지 집까지 가요.",
         "items": [
@@ -3650,6 +3650,102 @@
             }
           }
         ]
+      },
+      {
+        "sheetId": "s204",
+        "title": "그림 테두리 운필 — 나무·나비·꽃·구름",
+        "estMinutes": 5,
+        "ageFrom": 3,
+        "level": 2,
+        "order": 2,
+        "page": {
+          "width": 1240,
+          "height": 1754,
+          "background": "#FFFDF8"
+        },
+        "footer": "빨간 점에서 시작해 화살표를 따라 초록 별까지 천천히 그어 보세요.",
+        "items": [
+          {
+            "type": "section",
+            "id": "sec1",
+            "x": 72,
+            "y": 326,
+            "color": "#33291F",
+            "bar": "#D9612B",
+            "prompt": {
+              "text": "1. 그림 테두리를 따라 그어요",
+              "voice": null
+            }
+          },
+          {
+            "type": "trace",
+            "id": "o1",
+            "no": 1,
+            "label": "나무",
+            "shape": "outline",
+            "figure": "tree",
+            "x": 72,
+            "y": 372,
+            "w": 530,
+            "h": 600,
+            "track": 56,
+            "prompt": {
+              "text": "나무 테두리를 빨간 점에서 시작해 초록 별까지 따라 그어요.",
+              "voice": null
+            }
+          },
+          {
+            "type": "trace",
+            "id": "o2",
+            "no": 2,
+            "label": "나비",
+            "shape": "outline",
+            "figure": "butterfly",
+            "x": 638,
+            "y": 372,
+            "w": 530,
+            "h": 600,
+            "track": 56,
+            "prompt": {
+              "text": "나비 테두리를 빨간 점에서 시작해 초록 별까지 따라 그어요.",
+              "voice": null
+            }
+          },
+          {
+            "type": "trace",
+            "id": "o3",
+            "no": 3,
+            "label": "꽃",
+            "shape": "outline",
+            "figure": "flower",
+            "x": 72,
+            "y": 996,
+            "w": 530,
+            "h": 600,
+            "track": 56,
+            "prompt": {
+              "text": "꽃 테두리를 빨간 점에서 시작해 초록 별까지 따라 그어요.",
+              "voice": null
+            }
+          },
+          {
+            "type": "trace",
+            "id": "o4",
+            "no": 4,
+            "label": "구름",
+            "shape": "outline",
+            "figure": "cloud",
+            "x": 638,
+            "y": 996,
+            "w": 530,
+            "h": 600,
+            "track": 56,
+            "prompt": {
+              "text": "구름 테두리를 빨간 점에서 시작해 초록 별까지 따라 그어요.",
+              "voice": null
+            }
+          }
+        ]
       }
     ]
   },
@@ -3664,32 +3760,32 @@
     "access": "paid",
     "intro": false,
     "theme": {
-      "page": "#FFFDF6",
-      "border": "#FFE2A8",
-      "badgeBg": "#FFF1D6",
-      "badgeBorder": "#FFD98A",
-      "badgeText": "#A16207",
-      "title": "#3D2E1E",
-      "muted": "#A39680",
-      "line": "#D9CEBD",
-      "section": "#8A6A3B",
-      "sectionBar": "#FFB84D",
-      "numBg": "#FFF6E3",
-      "numBorder": "#F3CF86",
-      "numText": "#B0730F",
-      "guide": "#C9C0AF",
-      "start": "#FFB84D",
-      "startStroke": "#E8930C",
-      "star": "#FFD43B",
-      "starStroke": "#F0A500",
+      "page": "#FFFDF8",
+      "border": "#EFE7D8",
+      "badgeBg": "#FFFFFF",
+      "badgeBorder": "#E3DACA",
+      "badgeText": "#8C8172",
+      "title": "#33291F",
+      "muted": "#8C8172",
+      "line": "#D9CFBD",
+      "section": "#33291F",
+      "sectionBar": "#D9612B",
+      "numBg": "#FFFFFF",
+      "numBorder": "#D9612B",
+      "numText": "#C9541F",
+      "guide": "#C6BBA7",
+      "start": "#E5484D",
+      "startStroke": "#B83A33",
+      "star": "#2E9E6B",
+      "starStroke": "#1E7A50",
       "boxFill": "#FFFFFF",
-      "boxStroke": "#C9D8EA",
-      "grid": "#E6EEF8",
-      "glyph": "#8795A6",
+      "boxStroke": "#DDD3C0",
+      "grid": "#E9E1D1",
+      "glyph": "#9C9080",
       "cardFill": "#FFFFFF",
-      "cardStroke": "#D9E6FB",
-      "answerFill": "#F5F9FF",
-      "answerStroke": "#8FB3F7"
+      "cardStroke": "#E3DACA",
+      "answerFill": "#FFFDF7",
+      "answerStroke": "#D9A24A"
     },
     "sheets": [
       {
@@ -3702,7 +3798,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 천천히, 바르게 써 보세요.",
         "items": [
@@ -4051,7 +4147,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 천천히, 바르게 써 보세요.",
         "items": [
@@ -4520,7 +4616,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 천천히, 바르게 써 보세요.",
         "items": [
@@ -5339,7 +5435,7 @@
   {
     "schemaVersion": 4,
     "packId": "math-count-02",
-    "version": 1,
+    "version": 2,
     "title": "유아 수 세기·10 만들기",
     "ageBand": "유아 4~7세",
     "subject": "수학",
@@ -5347,32 +5443,32 @@
     "access": "paid",
     "intro": false,
     "theme": {
-      "page": "#F7FAFF",
-      "border": "#D6E4FF",
-      "badgeBg": "#E8F1FF",
-      "badgeBorder": "#B9D2FF",
-      "badgeText": "#2F5FD0",
-      "title": "#1F3A68",
-      "muted": "#8DA0BE",
-      "line": "#D3E0F5",
-      "section": "#3D5A99",
-      "sectionBar": "#4C7DF0",
-      "numBg": "#4C7DF0",
-      "numBorder": "#4C7DF0",
-      "numText": "#FFFFFF",
-      "guide": "#B9C9DF",
-      "start": "#4C7DF0",
-      "startStroke": "#2F5FD0",
-      "star": "#FFD43B",
-      "starStroke": "#F0A500",
+      "page": "#FFFDF8",
+      "border": "#EFE7D8",
+      "badgeBg": "#FFFFFF",
+      "badgeBorder": "#E3DACA",
+      "badgeText": "#8C8172",
+      "title": "#33291F",
+      "muted": "#8C8172",
+      "line": "#D9CFBD",
+      "section": "#33291F",
+      "sectionBar": "#D9612B",
+      "numBg": "#FFFFFF",
+      "numBorder": "#D9612B",
+      "numText": "#C9541F",
+      "guide": "#C6BBA7",
+      "start": "#E5484D",
+      "startStroke": "#B83A33",
+      "star": "#2E9E6B",
+      "starStroke": "#1E7A50",
       "boxFill": "#FFFFFF",
-      "boxStroke": "#D9E6FB",
-      "grid": "#E6EEF8",
-      "glyph": "#8795A6",
+      "boxStroke": "#DDD3C0",
+      "grid": "#E9E1D1",
+      "glyph": "#9C9080",
       "cardFill": "#FFFFFF",
-      "cardStroke": "#D9E6FB",
-      "answerFill": "#F5F9FF",
-      "answerStroke": "#8FB3F7"
+      "cardStroke": "#E3DACA",
+      "answerFill": "#FFFDF7",
+      "answerStroke": "#D9A24A"
     },
     "sheets": [
       {
@@ -5385,7 +5481,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "곰돌이 친구를 하나씩 짚으며 세어 보고 숫자를 눌러요.",
         "items": [
@@ -5653,7 +5749,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "10이 되는 짝꿍을 세어 보고 숫자를 눌러요.",
         "items": [
@@ -5918,6 +6014,130 @@
             }
           }
         ]
+      },
+      {
+        "sheetId": "s403",
+        "title": "어느 쪽 곰곰이 더 많을까?",
+        "estMinutes": 4,
+        "ageFrom": 4,
+        "level": 1,
+        "order": 3,
+        "page": {
+          "width": 1240,
+          "height": 1754,
+          "background": "#FFFDF8"
+        },
+        "footer": "양쪽 곰곰을 하나씩 짝지어 세어 보고 더 많은 쪽을 눌러요.",
+        "items": [
+          {
+            "type": "section",
+            "id": "sec1",
+            "x": 72,
+            "y": 326,
+            "color": "#33291F",
+            "bar": "#D9612B",
+            "prompt": {
+              "text": "1. 어느 쪽 곰곰이 더 많을까요? 더 많은 쪽을 눌러요",
+              "voice": null
+            }
+          },
+          {
+            "type": "choice",
+            "id": "c1",
+            "no": 1,
+            "x": 72,
+            "y": 372,
+            "w": 1096,
+            "h": 306,
+            "visual": {
+              "kind": "bearCompare",
+              "directTap": true,
+              "left": 2,
+              "right": 4
+            },
+            "options": [
+              "왼쪽",
+              "오른쪽"
+            ],
+            "answer": 1,
+            "prompt": {
+              "text": "어느 쪽 곰곰이 더 많을까요? 더 많은 쪽을 눌러요.",
+              "voice": null
+            }
+          },
+          {
+            "type": "choice",
+            "id": "c2",
+            "no": 2,
+            "x": 72,
+            "y": 694,
+            "w": 1096,
+            "h": 306,
+            "visual": {
+              "kind": "bearCompare",
+              "directTap": true,
+              "left": 5,
+              "right": 3
+            },
+            "options": [
+              "왼쪽",
+              "오른쪽"
+            ],
+            "answer": 0,
+            "prompt": {
+              "text": "어느 쪽 곰곰이 더 많을까요? 더 많은 쪽을 눌러요.",
+              "voice": null
+            }
+          },
+          {
+            "type": "choice",
+            "id": "c3",
+            "no": 3,
+            "x": 72,
+            "y": 1016,
+            "w": 1096,
+            "h": 306,
+            "visual": {
+              "kind": "bearCompare",
+              "directTap": true,
+              "left": 4,
+              "right": 6
+            },
+            "options": [
+              "왼쪽",
+              "오른쪽"
+            ],
+            "answer": 1,
+            "prompt": {
+              "text": "어느 쪽 곰곰이 더 많을까요? 더 많은 쪽을 눌러요.",
+              "voice": null
+            }
+          },
+          {
+            "type": "choice",
+            "id": "c4",
+            "no": 4,
+            "x": 72,
+            "y": 1338,
+            "w": 1096,
+            "h": 306,
+            "visual": {
+              "kind": "bearCompare",
+              "directTap": true,
+              "left": 7,
+              "right": 5
+            },
+            "options": [
+              "왼쪽",
+              "오른쪽"
+            ],
+            "answer": 0,
+            "prompt": {
+              "text": "어느 쪽 곰곰이 더 많을까요? 더 많은 쪽을 눌러요.",
+              "voice": null
+            }
+          }
+        ]
       }
     ]
   },
@@ -5932,32 +6152,32 @@
     "access": "paid",
     "intro": false,
     "theme": {
-      "page": "#F7FAFF",
-      "border": "#D6E4FF",
-      "badgeBg": "#E8F1FF",
-      "badgeBorder": "#B9D2FF",
-      "badgeText": "#2F5FD0",
-      "title": "#1F3A68",
-      "muted": "#8DA0BE",
-      "line": "#D3E0F5",
-      "section": "#3D5A99",
-      "sectionBar": "#4C7DF0",
-      "numBg": "#4C7DF0",
-      "numBorder": "#4C7DF0",
-      "numText": "#FFFFFF",
-      "guide": "#B9C9DF",
-      "start": "#4C7DF0",
-      "startStroke": "#2F5FD0",
-      "star": "#FFD43B",
-      "starStroke": "#F0A500",
+      "page": "#FFFDF8",
+      "border": "#EFE7D8",
+      "badgeBg": "#FFFFFF",
+      "badgeBorder": "#E3DACA",
+      "badgeText": "#8C8172",
+      "title": "#33291F",
+      "muted": "#8C8172",
+      "line": "#D9CFBD",
+      "section": "#33291F",
+      "sectionBar": "#D9612B",
+      "numBg": "#FFFFFF",
+      "numBorder": "#D9612B",
+      "numText": "#C9541F",
+      "guide": "#C6BBA7",
+      "start": "#E5484D",
+      "startStroke": "#B83A33",
+      "star": "#2E9E6B",
+      "starStroke": "#1E7A50",
       "boxFill": "#FFFFFF",
-      "boxStroke": "#D9E6FB",
-      "grid": "#E6EEF8",
-      "glyph": "#8795A6",
+      "boxStroke": "#DDD3C0",
+      "grid": "#E9E1D1",
+      "glyph": "#9C9080",
       "cardFill": "#FFFFFF",
-      "cardStroke": "#D9E6FB",
-      "answerFill": "#F5F9FF",
-      "answerStroke": "#8FB3F7"
+      "cardStroke": "#E3DACA",
+      "answerFill": "#FFFDF7",
+      "answerStroke": "#D9A24A"
     },
     "sheets": [
       {
@@ -5970,7 +6190,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "십의 자리와 일의 자리를 나누어 생각하며 답 칸에 써 보세요.",
         "items": [
@@ -6185,32 +6405,32 @@
     "access": "paid",
     "intro": false,
     "theme": {
-      "page": "#FFFDF6",
-      "border": "#FFE2A8",
-      "badgeBg": "#FFF1D6",
-      "badgeBorder": "#FFD98A",
-      "badgeText": "#A16207",
-      "title": "#3D2E1E",
-      "muted": "#A39680",
-      "line": "#D9CEBD",
-      "section": "#8A6A3B",
-      "sectionBar": "#FFB84D",
-      "numBg": "#FFF6E3",
-      "numBorder": "#F3CF86",
-      "numText": "#B0730F",
-      "guide": "#C9C0AF",
-      "start": "#FFB84D",
-      "startStroke": "#E8930C",
-      "star": "#FFD43B",
-      "starStroke": "#F0A500",
+      "page": "#FFFDF8",
+      "border": "#EFE7D8",
+      "badgeBg": "#FFFFFF",
+      "badgeBorder": "#E3DACA",
+      "badgeText": "#8C8172",
+      "title": "#33291F",
+      "muted": "#8C8172",
+      "line": "#D9CFBD",
+      "section": "#33291F",
+      "sectionBar": "#D9612B",
+      "numBg": "#FFFFFF",
+      "numBorder": "#D9612B",
+      "numText": "#C9541F",
+      "guide": "#C6BBA7",
+      "start": "#E5484D",
+      "startStroke": "#B83A33",
+      "star": "#2E9E6B",
+      "starStroke": "#1E7A50",
       "boxFill": "#FFFFFF",
-      "boxStroke": "#C9D8EA",
-      "grid": "#E6EEF8",
-      "glyph": "#8795A6",
+      "boxStroke": "#DDD3C0",
+      "grid": "#E9E1D1",
+      "glyph": "#9C9080",
       "cardFill": "#FFFFFF",
-      "cardStroke": "#D9E6FB",
-      "answerFill": "#F5F9FF",
-      "answerStroke": "#8FB3F7"
+      "cardStroke": "#E3DACA",
+      "answerFill": "#FFFDF7",
+      "answerStroke": "#D9A24A"
     },
     "sheets": [
       {
@@ -6223,7 +6443,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 대문자 A부터 M까지 천천히 써 보세요.",
         "items": [
@@ -7917,7 +8137,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 대문자 N부터 Z까지 천천히 써 보세요.",
         "items": [
@@ -9399,7 +9619,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 소문자 a부터 m까지 천천히 써 보세요.",
         "items": [
@@ -11389,7 +11609,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 소문자 n부터 z까지 천천히 써 보세요.",
         "items": [
@@ -13182,32 +13402,32 @@
     "access": "paid",
     "intro": false,
     "theme": {
-      "page": "#FFFDF6",
-      "border": "#FFE2A8",
-      "badgeBg": "#FFF1D6",
-      "badgeBorder": "#FFD98A",
-      "badgeText": "#A16207",
-      "title": "#3D2E1E",
-      "muted": "#A39680",
-      "line": "#D9CEBD",
-      "section": "#8A6A3B",
-      "sectionBar": "#FFB84D",
-      "numBg": "#FFF6E3",
-      "numBorder": "#F3CF86",
-      "numText": "#B0730F",
-      "guide": "#C9C0AF",
-      "start": "#FFB84D",
-      "startStroke": "#E8930C",
-      "star": "#FFD43B",
-      "starStroke": "#F0A500",
+      "page": "#FFFDF8",
+      "border": "#EFE7D8",
+      "badgeBg": "#FFFFFF",
+      "badgeBorder": "#E3DACA",
+      "badgeText": "#8C8172",
+      "title": "#33291F",
+      "muted": "#8C8172",
+      "line": "#D9CFBD",
+      "section": "#33291F",
+      "sectionBar": "#D9612B",
+      "numBg": "#FFFFFF",
+      "numBorder": "#D9612B",
+      "numText": "#C9541F",
+      "guide": "#C6BBA7",
+      "start": "#E5484D",
+      "startStroke": "#B83A33",
+      "star": "#2E9E6B",
+      "starStroke": "#1E7A50",
       "boxFill": "#FFFFFF",
-      "boxStroke": "#C9D8EA",
-      "grid": "#E6EEF8",
-      "glyph": "#8795A6",
+      "boxStroke": "#DDD3C0",
+      "grid": "#E9E1D1",
+      "glyph": "#9C9080",
       "cardFill": "#FFFFFF",
-      "cardStroke": "#D9E6FB",
-      "answerFill": "#F5F9FF",
-      "answerStroke": "#8FB3F7"
+      "cardStroke": "#E3DACA",
+      "answerFill": "#FFFDF7",
+      "answerStroke": "#D9A24A"
     },
     "sheets": [
       {
@@ -13220,7 +13440,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 오늘 기분도 이야기해 보세요.",
         "items": [
@@ -13432,7 +13652,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "오늘 날씨에 맞는 옷을 떠올리며 골라 보세요.",
         "items": [
@@ -13644,7 +13864,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 오늘의 기분을 얼굴에 그려 보세요.",
         "items": [
@@ -13743,32 +13963,32 @@
     "access": "paid",
     "intro": false,
     "theme": {
-      "page": "#FFFDF6",
-      "border": "#FFE2A8",
-      "badgeBg": "#FFF1D6",
-      "badgeBorder": "#FFD98A",
-      "badgeText": "#A16207",
-      "title": "#3D2E1E",
-      "muted": "#A39680",
-      "line": "#D9CEBD",
-      "section": "#8A6A3B",
-      "sectionBar": "#FFB84D",
-      "numBg": "#FFF6E3",
-      "numBorder": "#F3CF86",
-      "numText": "#B0730F",
-      "guide": "#C9C0AF",
-      "start": "#FFB84D",
-      "startStroke": "#E8930C",
-      "star": "#FFD43B",
-      "starStroke": "#F0A500",
+      "page": "#FFFDF8",
+      "border": "#EFE7D8",
+      "badgeBg": "#FFFFFF",
+      "badgeBorder": "#E3DACA",
+      "badgeText": "#8C8172",
+      "title": "#33291F",
+      "muted": "#8C8172",
+      "line": "#D9CFBD",
+      "section": "#33291F",
+      "sectionBar": "#D9612B",
+      "numBg": "#FFFFFF",
+      "numBorder": "#D9612B",
+      "numText": "#C9541F",
+      "guide": "#C6BBA7",
+      "start": "#E5484D",
+      "startStroke": "#B83A33",
+      "star": "#2E9E6B",
+      "starStroke": "#1E7A50",
       "boxFill": "#FFFFFF",
-      "boxStroke": "#C9D8EA",
-      "grid": "#E6EEF8",
-      "glyph": "#8795A6",
+      "boxStroke": "#DDD3C0",
+      "grid": "#E9E1D1",
+      "glyph": "#9C9080",
       "cardFill": "#FFFFFF",
-      "cardStroke": "#D9E6FB",
-      "answerFill": "#F5F9FF",
-      "answerStroke": "#8FB3F7"
+      "cardStroke": "#E3DACA",
+      "answerFill": "#FFFDF7",
+      "answerStroke": "#D9A24A"
     },
     "sheets": [
       {
@@ -13781,7 +14001,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 같은 그림과 그림자를 찾아 이어 보세요.",
         "items": [
@@ -14177,7 +14397,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 가장 큰 그림을 찾아 눌러 보세요.",
         "items": [
@@ -14441,7 +14661,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 규칙을 찾아 다음에 올 것을 골라 보세요.",
         "items": [
@@ -14706,7 +14926,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 눈을 크게 뜨고 다른 그림을 찾아 눌러 보세요.",
         "items": [
@@ -14974,7 +15194,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 가장 작은 그림을 찾아 눌러 보세요.",
         "items": [
@@ -15238,7 +15458,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 큰 것부터 1, 2, 3 순서대로 눌러 보세요.",
         "items": [
@@ -15446,7 +15666,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 작은 것부터 1, 2, 3 순서대로 눌러 보세요.",
         "items": [
@@ -15657,32 +15877,32 @@
     "access": "paid",
     "intro": false,
     "theme": {
-      "page": "#FFFDF6",
-      "border": "#FFE2A8",
-      "badgeBg": "#FFF1D6",
-      "badgeBorder": "#FFD98A",
-      "badgeText": "#A16207",
-      "title": "#3D2E1E",
-      "muted": "#A39680",
-      "line": "#D9CEBD",
-      "section": "#8A6A3B",
-      "sectionBar": "#FFB84D",
-      "numBg": "#FFF6E3",
-      "numBorder": "#F3CF86",
-      "numText": "#B0730F",
-      "guide": "#C9C0AF",
-      "start": "#FFB84D",
-      "startStroke": "#E8930C",
-      "star": "#FFD43B",
-      "starStroke": "#F0A500",
+      "page": "#FFFDF8",
+      "border": "#EFE7D8",
+      "badgeBg": "#FFFFFF",
+      "badgeBorder": "#E3DACA",
+      "badgeText": "#8C8172",
+      "title": "#33291F",
+      "muted": "#8C8172",
+      "line": "#D9CFBD",
+      "section": "#33291F",
+      "sectionBar": "#D9612B",
+      "numBg": "#FFFFFF",
+      "numBorder": "#D9612B",
+      "numText": "#C9541F",
+      "guide": "#C6BBA7",
+      "start": "#E5484D",
+      "startStroke": "#B83A33",
+      "star": "#2E9E6B",
+      "starStroke": "#1E7A50",
       "boxFill": "#FFFFFF",
-      "boxStroke": "#C9D8EA",
-      "grid": "#E6EEF8",
-      "glyph": "#8795A6",
+      "boxStroke": "#DDD3C0",
+      "grid": "#E9E1D1",
+      "glyph": "#9C9080",
       "cardFill": "#FFFFFF",
-      "cardStroke": "#D9E6FB",
-      "answerFill": "#F5F9FF",
-      "answerStroke": "#8FB3F7"
+      "cardStroke": "#E3DACA",
+      "answerFill": "#FFFDF7",
+      "answerStroke": "#D9A24A"
     },
     "sheets": [
       {
@@ -15695,7 +15915,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 첫소리를 소리 내어 읽으며 이어 보세요.",
         "items": [
@@ -15999,7 +16219,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 소리 내어 읽으며 알맞은 글자를 골라 보세요.",
         "items": [
@@ -16216,314 +16436,6 @@
             }
           }
         ]
-      },
-      {
-        "sheetId": "s903",
-        "title": "동물 소리 흉내 내기",
-        "estMinutes": 6,
-        "ageFrom": 5,
-        "level": 3,
-        "order": 5,
-        "page": {
-          "width": 1240,
-          "height": 1754,
-          "background": "#FFFDF6"
-        },
-        "footer": "몽이와 함께 동물 소리를 크게 흉내 내며 이어 보세요.",
-        "items": [
-          {
-            "type": "section",
-            "id": "sec1",
-            "x": 72,
-            "y": 326,
-            "color": "#8A6A3B",
-            "bar": "#FFB84D",
-            "prompt": {
-              "text": "1. 동물 소리 흉내 내기 — 동물과 우는 소리를 이어요",
-              "voice": null
-            }
-          },
-          {
-            "type": "match",
-            "id": "m1",
-            "no": 1,
-            "x": 70,
-            "y": 392,
-            "w": 520,
-            "h": 272,
-            "left": [
-              {
-                "emoji": "🐶",
-                "label": "강아지"
-              },
-              {
-                "emoji": "🐱",
-                "label": "고양이"
-              }
-            ],
-            "right": [
-              {
-                "text": "야옹"
-              },
-              {
-                "text": "멍멍"
-              }
-            ],
-            "prompt": {
-              "text": "동물과 우는 소리를 선으로 이어 보세요. 소리 내어 따라 말해 봐요.",
-              "voice": null
-            },
-            "answer": [
-              1,
-              0
-            ]
-          },
-          {
-            "type": "match",
-            "id": "m2",
-            "no": 2,
-            "x": 650,
-            "y": 392,
-            "w": 520,
-            "h": 272,
-            "left": [
-              {
-                "emoji": "🐮",
-                "label": "소"
-              },
-              {
-                "emoji": "🐷",
-                "label": "돼지"
-              }
-            ],
-            "right": [
-              {
-                "text": "꿀꿀"
-              },
-              {
-                "text": "음메"
-              }
-            ],
-            "prompt": {
-              "text": "동물과 우는 소리를 선으로 이어 보세요. 소리 내어 따라 말해 봐요.",
-              "voice": null
-            },
-            "answer": [
-              1,
-              0
-            ]
-          },
-          {
-            "type": "match",
-            "id": "m3",
-            "no": 3,
-            "x": 70,
-            "y": 688,
-            "w": 520,
-            "h": 272,
-            "left": [
-              {
-                "emoji": "🦆",
-                "label": "오리"
-              },
-              {
-                "emoji": "🐸",
-                "label": "개구리"
-              }
-            ],
-            "right": [
-              {
-                "text": "개굴개굴"
-              },
-              {
-                "text": "꽥꽥"
-              }
-            ],
-            "prompt": {
-              "text": "동물과 우는 소리를 선으로 이어 보세요. 소리 내어 따라 말해 봐요.",
-              "voice": null
-            },
-            "answer": [
-              1,
-              0
-            ]
-          },
-          {
-            "type": "match",
-            "id": "m4",
-            "no": 4,
-            "x": 650,
-            "y": 688,
-            "w": 520,
-            "h": 272,
-            "left": [
-              {
-                "emoji": "🐓",
-                "label": "수탉"
-              },
-              {
-                "emoji": "🐑",
-                "label": "양"
-              }
-            ],
-            "right": [
-              {
-                "text": "메에"
-              },
-              {
-                "text": "꼬끼오"
-              }
-            ],
-            "prompt": {
-              "text": "동물과 우는 소리를 선으로 이어 보세요. 소리 내어 따라 말해 봐요.",
-              "voice": null
-            },
-            "answer": [
-              1,
-              0
-            ]
-          },
-          {
-            "type": "match",
-            "id": "m5",
-            "no": 5,
-            "x": 70,
-            "y": 984,
-            "w": 520,
-            "h": 272,
-            "left": [
-              {
-                "emoji": "🐴",
-                "label": "말"
-              },
-              {
-                "emoji": "🐦",
-                "label": "참새"
-              }
-            ],
-            "right": [
-              {
-                "text": "짹짹"
-              },
-              {
-                "text": "히힝"
-              }
-            ],
-            "prompt": {
-              "text": "동물과 우는 소리를 선으로 이어 보세요. 소리 내어 따라 말해 봐요.",
-              "voice": null
-            },
-            "answer": [
-              1,
-              0
-            ]
-          },
-          {
-            "type": "match",
-            "id": "m6",
-            "no": 6,
-            "x": 650,
-            "y": 984,
-            "w": 520,
-            "h": 272,
-            "left": [
-              {
-                "emoji": "🐝",
-                "label": "벌"
-              },
-              {
-                "emoji": "🐭",
-                "label": "쥐"
-              }
-            ],
-            "right": [
-              {
-                "text": "찍찍"
-              },
-              {
-                "text": "윙윙"
-              }
-            ],
-            "prompt": {
-              "text": "동물과 우는 소리를 선으로 이어 보세요. 소리 내어 따라 말해 봐요.",
-              "voice": null
-            },
-            "answer": [
-              1,
-              0
-            ]
-          },
-          {
-            "type": "match",
-            "id": "m7",
-            "no": 7,
-            "x": 70,
-            "y": 1280,
-            "w": 520,
-            "h": 272,
-            "left": [
-              {
-                "emoji": "🐘",
-                "label": "코끼리"
-              },
-              {
-                "emoji": "🐺",
-                "label": "늑대"
-              }
-            ],
-            "right": [
-              {
-                "text": "아우우"
-              },
-              {
-                "text": "뿌우"
-              }
-            ],
-            "prompt": {
-              "text": "동물과 우는 소리를 선으로 이어 보세요. 소리 내어 따라 말해 봐요.",
-              "voice": null
-            },
-            "answer": [
-              1,
-              0
-            ]
-          },
-          {
-            "type": "match",
-            "id": "m8",
-            "no": 8,
-            "x": 650,
-            "y": 1280,
-            "w": 520,
-            "h": 272,
-            "left": [
-              {
-                "emoji": "🐒",
-                "label": "원숭이"
-              },
-              {
-                "emoji": "🐔",
-                "label": "암탉"
-              }
-            ],
-            "right": [
-              {
-                "text": "꼬꼬댁"
-              },
-              {
-                "text": "우끼끼"
-              }
-            ],
-            "prompt": {
-              "text": "동물과 우는 소리를 선으로 이어 보세요. 소리 내어 따라 말해 봐요.",
-              "voice": null
-            },
-            "answer": [
-              1,
-              0
-            ]
-          }
-        ]
       }
     ]
   },
@@ -16538,32 +16450,32 @@
     "access": "paid",
     "intro": false,
     "theme": {
-      "page": "#F7FAFF",
-      "border": "#D6E4FF",
-      "badgeBg": "#E8F1FF",
-      "badgeBorder": "#B9D2FF",
-      "badgeText": "#2F5FD0",
-      "title": "#1F3A68",
-      "muted": "#8DA0BE",
-      "line": "#D3E0F5",
-      "section": "#3D5A99",
-      "sectionBar": "#4C7DF0",
-      "numBg": "#4C7DF0",
-      "numBorder": "#4C7DF0",
-      "numText": "#FFFFFF",
-      "guide": "#B9C9DF",
-      "start": "#4C7DF0",
-      "startStroke": "#2F5FD0",
-      "star": "#FFD43B",
-      "starStroke": "#F0A500",
+      "page": "#FFFDF8",
+      "border": "#EFE7D8",
+      "badgeBg": "#FFFFFF",
+      "badgeBorder": "#E3DACA",
+      "badgeText": "#8C8172",
+      "title": "#33291F",
+      "muted": "#8C8172",
+      "line": "#D9CFBD",
+      "section": "#33291F",
+      "sectionBar": "#D9612B",
+      "numBg": "#FFFFFF",
+      "numBorder": "#D9612B",
+      "numText": "#C9541F",
+      "guide": "#C6BBA7",
+      "start": "#E5484D",
+      "startStroke": "#B83A33",
+      "star": "#2E9E6B",
+      "starStroke": "#1E7A50",
       "boxFill": "#FFFFFF",
-      "boxStroke": "#D9E6FB",
-      "grid": "#E6EEF8",
-      "glyph": "#8795A6",
+      "boxStroke": "#DDD3C0",
+      "grid": "#E9E1D1",
+      "glyph": "#9C9080",
       "cardFill": "#FFFFFF",
-      "cardStroke": "#D9E6FB",
-      "answerFill": "#F5F9FF",
-      "answerStroke": "#8FB3F7"
+      "cardStroke": "#E3DACA",
+      "answerFill": "#FFFDF7",
+      "answerStroke": "#D9A24A"
     },
     "sheets": [
       {
@@ -16576,7 +16488,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 간식을 하나씩 세어 보며 답을 골라요.",
         "items": [
@@ -16821,7 +16733,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 시침과 분침을 천천히 읽어 보세요.",
         "items": [
@@ -17044,6 +16956,231 @@
   },
   {
     "schemaVersion": 4,
+    "packId": "word-trace-01",
+    "version": 1,
+    "title": "탈것·동물 한글·영어 쓰기",
+    "ageBand": "유아 4~7세",
+    "subject": "탈것·동물 낱말",
+    "level": 1,
+    "access": "paid",
+    "intro": false,
+    "theme": {
+      "page": "#FFFDF8",
+      "border": "#EFE7D8",
+      "badgeBg": "#FFFFFF",
+      "badgeBorder": "#E3DACA",
+      "badgeText": "#8C8172",
+      "title": "#33291F",
+      "muted": "#8C8172",
+      "line": "#D9CFBD",
+      "section": "#33291F",
+      "sectionBar": "#D9612B",
+      "numBg": "#FFFFFF",
+      "numBorder": "#D9612B",
+      "numText": "#C9541F",
+      "guide": "#C6BBA7",
+      "start": "#E5484D",
+      "startStroke": "#B83A33",
+      "star": "#2E9E6B",
+      "starStroke": "#1E7A50",
+      "boxFill": "#FFFFFF",
+      "boxStroke": "#DDD3C0",
+      "grid": "#E9E1D1",
+      "glyph": "#9C9080",
+      "cardFill": "#FFFFFF",
+      "cardStroke": "#E3DACA",
+      "answerFill": "#FFFDF7",
+      "answerStroke": "#D9A24A"
+    },
+    "sheets": [
+      {
+        "sheetId": "s1101",
+        "title": "탈것 한글·영어 쓰기",
+        "estMinutes": 6,
+        "ageFrom": 5,
+        "level": 1,
+        "order": 1,
+        "page": {
+          "width": 1240,
+          "height": 1754,
+          "background": "#FFFDF8"
+        },
+        "footer": "그림을 보고 탈것 이름을 한글과 영어로 따라 써 보세요.",
+        "items": [
+          {
+            "type": "section",
+            "id": "sec1",
+            "x": 72,
+            "y": 326,
+            "color": "#33291F",
+            "bar": "#D9612B",
+            "prompt": {
+              "text": "1. 탈것 이름을 한글과 영어로 따라 써요",
+              "voice": null
+            }
+          },
+          {
+            "type": "wordTrace",
+            "id": "w1",
+            "no": 1,
+            "x": 72,
+            "y": 372,
+            "w": 1096,
+            "h": 306,
+            "figure": "bike",
+            "ko": "자전거",
+            "en": "bike",
+            "prompt": {
+              "text": "자전거 그림을 보고 '자전거'와 'bike'를 따라 써요.",
+              "voice": null
+            }
+          },
+          {
+            "type": "wordTrace",
+            "id": "w2",
+            "no": 2,
+            "x": 72,
+            "y": 694,
+            "w": 1096,
+            "h": 306,
+            "figure": "car",
+            "ko": "자동차",
+            "en": "car",
+            "prompt": {
+              "text": "자동차 그림을 보고 '자동차'와 'car'를 따라 써요.",
+              "voice": null
+            }
+          },
+          {
+            "type": "wordTrace",
+            "id": "w3",
+            "no": 3,
+            "x": 72,
+            "y": 1016,
+            "w": 1096,
+            "h": 306,
+            "figure": "airplane",
+            "ko": "비행기",
+            "en": "airplane",
+            "prompt": {
+              "text": "비행기 그림을 보고 '비행기'와 'airplane'를 따라 써요.",
+              "voice": null
+            }
+          },
+          {
+            "type": "wordTrace",
+            "id": "w4",
+            "no": 4,
+            "x": 72,
+            "y": 1338,
+            "w": 1096,
+            "h": 306,
+            "figure": "train",
+            "ko": "기차",
+            "en": "train",
+            "prompt": {
+              "text": "기차 그림을 보고 '기차'와 'train'를 따라 써요.",
+              "voice": null
+            }
+          }
+        ]
+      },
+      {
+        "sheetId": "s1102",
+        "title": "동물 이름 한글·영어 따라쓰기",
+        "estMinutes": 6,
+        "ageFrom": 5,
+        "level": 1,
+        "order": 2,
+        "page": {
+          "width": 1240,
+          "height": 1754,
+          "background": "#FFFDF8"
+        },
+        "footer": "그림을 보고 동물 이름을 한글과 영어로 따라 써 보세요.",
+        "items": [
+          {
+            "type": "section",
+            "id": "sec1",
+            "x": 72,
+            "y": 326,
+            "color": "#33291F",
+            "bar": "#D9612B",
+            "prompt": {
+              "text": "1. 동물 이름을 한글과 영어로 따라 써요",
+              "voice": null
+            }
+          },
+          {
+            "type": "wordTrace",
+            "id": "w1",
+            "no": 1,
+            "x": 72,
+            "y": 372,
+            "w": 1096,
+            "h": 306,
+            "figure": "dog",
+            "ko": "강아지",
+            "en": "dog",
+            "prompt": {
+              "text": "강아지 그림을 보고 '강아지'와 'dog'를 따라 써요.",
+              "voice": null
+            }
+          },
+          {
+            "type": "wordTrace",
+            "id": "w2",
+            "no": 2,
+            "x": 72,
+            "y": 694,
+            "w": 1096,
+            "h": 306,
+            "figure": "cat",
+            "ko": "고양이",
+            "en": "cat",
+            "prompt": {
+              "text": "고양이 그림을 보고 '고양이'와 'cat'를 따라 써요.",
+              "voice": null
+            }
+          },
+          {
+            "type": "wordTrace",
+            "id": "w3",
+            "no": 3,
+            "x": 72,
+            "y": 1016,
+            "w": 1096,
+            "h": 306,
+            "figure": "rabbit",
+            "ko": "토끼",
+            "en": "rabbit",
+            "prompt": {
+              "text": "토끼 그림을 보고 '토끼'와 'rabbit'를 따라 써요.",
+              "voice": null
+            }
+          },
+          {
+            "type": "wordTrace",
+            "id": "w4",
+            "no": 4,
+            "x": 72,
+            "y": 1338,
+            "w": 1096,
+            "h": 306,
+            "figure": "lion",
+            "ko": "사자",
+            "en": "lion",
+            "prompt": {
+              "text": "사자 그림을 보고 '사자'와 'lion'를 따라 써요.",
+              "voice": null
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "schemaVersion": 4,
     "packId": "sample-taste-01",
     "version": 1,
     "title": "곰곰 맛보기 (전 영역 샘플러)",
@@ -17053,32 +17190,32 @@
     "access": "free",
     "intro": false,
     "theme": {
-      "page": "#FFFDF6",
-      "border": "#FFD98A",
-      "badgeBg": "#FFF1D6",
-      "badgeBorder": "#FFCE6B",
-      "badgeText": "#A16207",
-      "title": "#3D2E1E",
-      "muted": "#A39680",
-      "line": "#D9CEBD",
-      "section": "#B45309",
-      "sectionBar": "#FFB84D",
-      "numBg": "#FFF3DC",
-      "numBorder": "#F2C57C",
-      "numText": "#B45309",
-      "guide": "#C9C0AF",
-      "start": "#FFB84D",
-      "startStroke": "#E8930C",
-      "star": "#FFD43B",
-      "starStroke": "#F0A500",
+      "page": "#FFFDF8",
+      "border": "#EFE7D8",
+      "badgeBg": "#FFFFFF",
+      "badgeBorder": "#E3DACA",
+      "badgeText": "#8C8172",
+      "title": "#33291F",
+      "muted": "#8C8172",
+      "line": "#D9CFBD",
+      "section": "#33291F",
+      "sectionBar": "#D9612B",
+      "numBg": "#FFFFFF",
+      "numBorder": "#D9612B",
+      "numText": "#C9541F",
+      "guide": "#C6BBA7",
+      "start": "#E5484D",
+      "startStroke": "#B83A33",
+      "star": "#2E9E6B",
+      "starStroke": "#1E7A50",
       "boxFill": "#FFFFFF",
-      "boxStroke": "#F3D9B0",
-      "grid": "#F6EBDC",
-      "glyph": "#8A7B6B",
+      "boxStroke": "#DDD3C0",
+      "grid": "#E9E1D1",
+      "glyph": "#9C9080",
       "cardFill": "#FFFFFF",
-      "cardStroke": "#F3D9B0",
-      "answerFill": "#FFF9EE",
-      "answerStroke": "#F2B866"
+      "cardStroke": "#E3DACA",
+      "answerFill": "#FFFDF7",
+      "answerStroke": "#D9A24A"
     },
     "sheets": [
       {
@@ -17091,7 +17228,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 천천히! 선긋기·미로·ㄱㄴㄷ·크기를 한 장에 맛봐요.",
         "items": [
@@ -17371,7 +17508,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 A·B·C, a·b·c, 숫자 1·2, 첫 낱말 '오'를 써 봐요.",
         "hideStrokeNumbers": false,
@@ -18577,7 +18714,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 기분·관찰·패턴·낱말·색칠을 골고루 맛봐요.",
         "items": [
@@ -18782,7 +18919,7 @@
         "page": {
           "width": 1240,
           "height": 1754,
-          "background": "#FFFDF6"
+          "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 세고, 더하고, 빼고, 시계까지 — 수 놀이 맛보기!",
         "items": [
