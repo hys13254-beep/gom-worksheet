@@ -384,10 +384,10 @@ html.gom-drawing body{padding-right:var(--gom-lock-sbw,0px)}
    Flutter /store/ 와 같은 오리진의 localStorage(`worksheet_app:local_store_v1`) 안
    settings.license_hash 가 유효한 해제 해시일 때만 생성기를 연다.
    해제 해시 = lib/core/pack_access.dart 의 kLicenseCodeHashes ∪ kFriendCodeHashes
-   (17357F30 · 607D1841 · 7CBAAA05 — 코드를 바꾸면 여기도 같이 고친다).
+   (실운영 100개 해시 + 지인 해시 7CBAAA05 — 코드를 바꾸면 여기도 같이 고친다).
    지인용 루트(/gom-worksheet/name/)는 잠금 없이 바로 열린다. */
 (function(){
-  var GOM_UNLOCK_HASHES = ['17357F30', '607D1841', '7CBAAA05'];
+  var GOM_UNLOCK_HASHES = ['803E9BF1', 'D3423237', 'CBDE438E', '0F9E88A6', 'B44B251D', 'AA44D2E4', '909361C7', '08C7E4A0', '30E68D99', '66F72144', '0399CCCD', '6DC9E0DC', '9FDA88DB', '535CDF0A', '565C8FEC', '190F0A82', '7507291C', '0D98BDD5', '8F4E2C7D', '3E189DAC', '4047DB6A', '55A35225', 'CC32D216', '9C286089', 'FA8E1BB3', 'F0B50D70', '1E6E3374', '9FAA95FE', '5DBF5488', 'F8D38712', '7E2A6E16', 'EE2CF671', '5D4EB126', '84807735', '197CF4B2', '44C19431', '772469D2', '833E0DA6', '9E06C56E', 'A60C7ACB', '09977025', 'EC76F1F8', '3E6360D2', '2CC68296', 'DFAA068A', '80E3D80E', '2C6C07AC', 'D96548CE', 'D5E8AFCE', 'F5BA152A', '7A4BCDE8', '40996AE8', '31631453', '02E6E3BD', '183EC0BB', '546C8999', 'AFCEEDD8', '8204FAF9', 'D0347848', 'A2A76AE2', 'F0322721', 'BBF712E8', '155DAFD1', '224ADD5E', '675AE270', '95502EF1', 'A3DEBEE4', '696634FF', 'EFE8A6C1', 'AAE2C4F3', 'C64B0B3E', 'BA6C3B2B', '2D6E6D91', 'FF84B86F', 'C392423F', '3CAD4826', '8F7AEE23', '35449DAB', '782520D8', '250F7AB3', 'BBEE6380', 'C78EDA20', '4F30089A', '41194CAD', '88D02A5B', '6CAD344A', '2A3A9EA3', 'E55B4DBF', '23DB242D', 'CCFCEB85', '9FE3EE98', '307307CD', '22306F1A', 'D692FF22', '865A3205', 'B6C288EB', '1901858A', 'D0ECD81B', 'E9C81FF3', '20B47661', '7CBAAA05'];
   var GOM_STORE_KEY = 'worksheet_app:local_store_v1';
   var path = location.pathname || '';
   if (!/\/store\/name(\/|$)/.test(path)) return;

@@ -36,6 +36,115 @@
   <link rel="manifest" href="manifest.json">
 
   <!--
+    PWA 설치 안내(2026-12-30): 링크 첫 진입 때 브라우저 기본 "앱 설치" 팝업
+    (beforeinstallprompt)이 자동으로 뜨지 않게 막고(preventDefault), 원할 때만 누르는
+    선택 배너로 바꿔 보여 준다. "웹으로 계속하기"를 누르면 바로 닫히고 이 기기에서는
+    다시 묻지 않는다(localStorage — 같은 오리진의 / · /store/ 공통).
+    "홈 화면에 추가"를 누른 경우에만 그때 한 번 브라우저 설치 프롬프트를 띄운다.
+  -->
+  <style>
+    #gom-install-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483647;
+      display: none; justify-content: center; box-sizing: border-box;
+      padding: 12px 12px calc(12px + env(safe-area-inset-bottom, 0px));
+      pointer-events: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+    }
+    #gom-install-bar.gom-show { display: flex; }
+    #gom-install-bar .gom-install-card {
+      pointer-events: auto; width: 100%; max-width: 460px; box-sizing: border-box;
+      background: #FFF8EC; color: #3A2E1F;
+      border: 1.5px solid #F2D9A6; border-radius: 20px;
+      box-shadow: 0 8px 28px rgba(70, 46, 10, 0.22);
+      padding: 14px 16px 12px;
+    }
+    #gom-install-bar .gom-install-title {
+      margin: 0 0 3px; font-size: 15px; font-weight: 800; line-height: 1.35;
+    }
+    #gom-install-bar .gom-install-desc {
+      margin: 0 0 10px; font-size: 12.5px; line-height: 1.4; color: #6B5A42;
+    }
+    #gom-install-bar .gom-install-actions { display: flex; gap: 8px; }
+    #gom-install-bar button {
+      min-height: 48px; border-radius: 14px; font-family: inherit;
+      font-size: 14.5px; font-weight: 800; cursor: pointer;
+      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    }
+    #gom-install-bar .gom-install-continue {
+      flex: 1.4; border: none; background: #FFB84D; color: #3A2A0E;
+    }
+    #gom-install-bar .gom-install-add {
+      flex: 1; border: 1.5px solid #D9B36C; background: #FFFDF8; color: #7A5A22;
+    }
+  </style>
+  <script>
+    (function () {
+      var KEY = 'gomgom_install_prompt_dismissed_v1';
+      var deferred = null, bar = null, showTimer = null;
+      function isDismissed() {
+        try { return localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
+      }
+      function markDismissed() {
+        try { localStorage.setItem(KEY, '1'); } catch (e) {}
+      }
+      function removeBar() {
+        if (showTimer) { clearTimeout(showTimer); showTimer = null; }
+        if (bar && bar.parentNode) bar.parentNode.removeChild(bar);
+        bar = null;
+      }
+      function continueOnWeb() {
+        markDismissed();
+        deferred = null;
+        removeBar();
+      }
+      function addToHome() {
+        var ev = deferred;
+        deferred = null;
+        removeBar();
+        if (!ev || typeof ev.prompt !== 'function') return;
+        try {
+          var p = ev.prompt();
+          if (p && p.catch) p.catch(function () {});
+        } catch (e) {}
+      }
+      function showBar() {
+        showTimer = null;
+        if (isDismissed() || bar || !deferred) return;
+        if (!document.body) { showTimer = setTimeout(showBar, 300); return; }
+        bar = document.createElement('div');
+        bar.id = 'gom-install-bar';
+        bar.setAttribute('role', 'region');
+        bar.setAttribute('aria-label', '곰곰학습지 홈 화면 추가 안내');
+        bar.innerHTML =
+          '<div class="gom-install-card">' +
+          '<p class="gom-install-title">곰곰학습지를 홈 화면에 추가할까요?</p>' +
+          '<p class="gom-install-desc">앱을 설치하지 않아도 웹에서 바로 쓸 수 있어요.</p>' +
+          '<div class="gom-install-actions">' +
+          '<button type="button" class="gom-install-continue">웹으로 계속하기</button>' +
+          '<button type="button" class="gom-install-add">홈 화면에 추가</button>' +
+          '</div></div>';
+        document.body.appendChild(bar);
+        bar.querySelector('.gom-install-continue').addEventListener('click', continueOnWeb);
+        bar.querySelector('.gom-install-add').addEventListener('click', addToHome);
+        bar.classList.add('gom-show');
+      }
+      window.addEventListener('beforeinstallprompt', function (e) {
+        // 브라우저 기본 자동 "앱 설치" 팝업을 막고, 아래 선택 배너로 대체한다.
+        e.preventDefault();
+        deferred = e;
+        if (isDismissed()) return;
+        if (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) return;
+        if (showTimer) clearTimeout(showTimer);
+        showTimer = setTimeout(showBar, 600);
+      });
+      window.addEventListener('appinstalled', function () {
+        deferred = null;
+        removeBar();
+      });
+    })();
+  </script>
+
+  <!--
     운필 스크롤 충돌 방지:
     - 브라우저 기본 터치 스크롤·당겨서 새로고침(overscroll)·바운스(rubber-band)를 막는다.
     - 문서(html/body)와 Flutter 뷰포트는 고정하고, 스크롤은 Flutter 내부 스크롤러
