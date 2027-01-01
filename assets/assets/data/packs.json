@@ -3697,7 +3697,7 @@
         "title": "숫자 1~5 따라쓰기",
         "estMinutes": 6,
         "ageFrom": 4,
-        "level": 1,
+        "level": 3,
         "order": 1,
         "page": {
           "width": 1240,
@@ -13771,12 +13771,13 @@
           "background": "#FFFDF8"
         },
         "footer": "몽이와 함께 오늘의 기분을 얼굴에 그려 보세요.",
+        "oneItemPerPage": true,
         "items": [
           {
             "type": "section",
             "id": "sec1",
             "x": 72,
-            "y": 326,
+            "y": 300,
             "color": "#2F7A5B",
             "bar": "#6BD6A5",
             "prompt": {
@@ -13788,10 +13789,10 @@
             "type": "draw",
             "id": "d1",
             "no": 1,
-            "x": 70,
-            "y": 392,
-            "w": 520,
-            "h": 560,
+            "x": 72,
+            "y": 348,
+            "w": 1096,
+            "h": 1320,
             "visual": {
               "kind": "faceOutline",
               "expression": "smile"
@@ -13805,10 +13806,10 @@
             "type": "draw",
             "id": "d2",
             "no": 2,
-            "x": 650,
-            "y": 392,
-            "w": 520,
-            "h": 560,
+            "x": 72,
+            "y": 348,
+            "w": 1096,
+            "h": 1320,
             "visual": {
               "kind": "faceOutline",
               "expression": "angry"
@@ -13822,10 +13823,10 @@
             "type": "draw",
             "id": "d3",
             "no": 3,
-            "x": 70,
-            "y": 976,
-            "w": 520,
-            "h": 560,
+            "x": 72,
+            "y": 348,
+            "w": 1096,
+            "h": 1320,
             "visual": {
               "kind": "faceOutline",
               "expression": "sad"
@@ -13839,10 +13840,10 @@
             "type": "draw",
             "id": "d4",
             "no": 4,
-            "x": 650,
-            "y": 976,
-            "w": 520,
-            "h": 560,
+            "x": 72,
+            "y": 348,
+            "w": 1096,
+            "h": 1320,
             "visual": {
               "kind": "faceOutline",
               "expression": "surprise"
